@@ -1,4 +1,6 @@
 require('dotenv').config();
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const { PrismaClient } = require('@prisma/client');
@@ -9,21 +11,9 @@ const prisma = new PrismaClient();
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = '0.0.0.0';
 
-const allowedOrigins = [
-  'http://127.0.0.1:5500',
-  'http://localhost:5500',
-  'http://127.0.0.1:3000',
-  'http://localhost:3000'
-];
-
 app.use(
   cors({
-    origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error('Not allowed by CORS'));
-    },
+    origin: true,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
@@ -32,7 +22,23 @@ app.use(
 
 app.use(express.json());
 
-// مسار فحص حالة السيرفر وقاعدة البيانات
+// تحديد مجلد الفرونت إند تلقائياً سواء كان داخل backend أو بجواره
+const candidateFrontendDirs = [
+  path.join(__dirname, '../../frontend'),
+  path.join(__dirname, '../frontend'),
+  path.join(process.cwd(), 'frontend'),
+  path.join(process.cwd(), '../frontend')
+];
+
+const frontendDir =
+  candidateFrontendDirs.find((dir) => fs.existsSync(path.join(dir, 'index.html'))) ||
+  candidateFrontendDirs[0];
+
+if (fs.existsSync(frontendDir)) {
+  app.use(express.static(frontendDir));
+}
+
+// فحص السيرفر وقاعدة البيانات
 app.get('/health', async (req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
@@ -43,7 +49,7 @@ app.get('/health', async (req, res) => {
   }
 });
 
-// دالة مساعدة لتحميل ملفات المسارات سواء CommonJS أو ES Module بأمان
+// تحميل مسارات المنصة بأمان
 function loadRouteSafely(mountPath, modulePath) {
   try {
     const imported = require(modulePath);
@@ -59,11 +65,20 @@ function loadRouteSafely(mountPath, modulePath) {
   }
 }
 
-// تركيب مسارات منصة Yasso بأمان
 loadRouteSafely('/api/auth', './routes/auth.routes');
 loadRouteSafely('/api/courses', './routes/course.routes');
 loadRouteSafely('/api/payments', './routes/payment.routes');
 loadRouteSafely('/api/wallet', './routes/wallet.routes');
+
+// إرجاع index.html لأي مسار واجهة أمامية
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api') || req.path === '/health') return next();
+  const indexPath = path.join(frontendDir, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    return res.sendFile(indexPath);
+  }
+  return res.status(404).json({ message: 'Frontend index.html not found' });
+});
 
 // معالجة المسارات غير الموجودة
 app.use((req, res) => {
