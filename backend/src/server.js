@@ -2,6 +2,11 @@ require('dotenv').config();
 const express = require('express');
 const { PrismaClient } = require('@prisma/client');
 
+const authRoutes = require('./routes/auth.routes');
+const courseRoutes = require('./routes/course.routes');
+const paymentRoutes = require('./routes/payment.routes');
+const walletRoutes = require('./routes/wallet.routes');
+
 const app = express();
 const prisma = new PrismaClient();
 
@@ -21,8 +26,11 @@ app.get('/health', async (req, res) => {
   }
 });
 
-// ضع مساراتك (Routes) هنا بعد هذا السطر
-// مثال: app.use('/api', routes);
+// مسارات منصة Yasso التعليمية
+app.use('/api/auth', authRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/wallet', walletRoutes);
 
 // معالجة المسارات غير الموجودة
 app.use((req, res) => {
