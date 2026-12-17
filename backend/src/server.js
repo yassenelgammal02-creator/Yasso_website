@@ -2,11 +2,6 @@ require('dotenv').config();
 const express = require('express');
 const { PrismaClient } = require('@prisma/client');
 
-const authRoutes = require('./routes/auth.routes');
-const courseRoutes = require('./routes/course.routes');
-const paymentRoutes = require('./routes/payment.routes');
-const walletRoutes = require('./routes/wallet.routes');
-
 const app = express();
 const prisma = new PrismaClient();
 
@@ -26,11 +21,31 @@ app.get('/health', async (req, res) => {
   }
 });
 
-// مسارات منصة Yasso التعليمية
-app.use('/api/auth', authRoutes);
-app.use('/api/courses', courseRoutes);
-app.use('/api/payments', paymentRoutes);
-app.use('/api/wallet', walletRoutes);
+// دالة مساعدة لتحميل ملفات المسارات سواء CommonJS أو ES Module بأمان
+function loadRouteSafely(mountPath, modulePath) {
+  try {
+    const imported = require(modulePath);
+    const handler = imported && imported.__esModule ? imported.default : imported;
+
+    if (typeof handler === 'function' || (handler && typeof handler.use === 'function')) {
+      app.use(mountPath, handler);
+      console.log(`Mounted ${mountPath} from ${modulePath}`);
+    } else if (imported && typeof imported.default === 'function') {
+      app.use(mountPath, imported.default);
+      console.log(`Mounted ${mountPath} (default export) from ${modulePath}`);
+    } else {
+      console.error(`Skipped ${modulePath}: invalid route export type (${typeof handler})`);
+    }
+  } catch (err) {
+    console.error(`Failed loading ${modulePath}:`, err.message);
+  }
+}
+
+// تركيب مسارات منصة Yasso بأمان
+loadRouteSafely('/api/auth', './routes/auth.routes');
+loadRouteSafely('/api/courses', './routes/course.routes');
+loadRouteSafely('/api/payments', './routes/payment.routes');
+loadRouteSafely('/api/wallet', './routes/wallet.routes');
 
 // معالجة المسارات غير الموجودة
 app.use((req, res) => {
