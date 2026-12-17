@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yasso | منصة الحلّوف — Elhalouf Station</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-tint: rgba(139, 92, 246, 0.08);
+      --text: #0f172a;
+      --muted: #5a677d;
+      --border: #e2e8f0;
+
+      --sp-orange: #f97316;
+      --sp-cyan: #06b6d4;
+      --sp-blue: #2563eb;
+      --sp-violet: #7c3aed;
+
+      --spectrum: linear-gradient(90deg, #f97316, #ec4899, #7c3aed, #2563eb, #06b6d4);
+      --spectrum-btn: linear-gradient(135deg, #f97316, #7c3aed, #2563eb);
+
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-text: #047857;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-text: #b45309;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --err-text: #b91c1c;
+
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    body.dark-mode {
+      --bg: #080d18;
+      --surface: #111827;
+      --surface-soft: #182234;
+      --surface-tint: rgba(124, 58, 237, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263248;
+      --ok-text: #34d399;
+      --warn-text: #fbbf24;
+      --err-text: #f87171;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .spectrum-bar { height: 4px; width: 100%; background: var(--spectrum); }
+    .spectrum-text {
+      background: var(--spectrum);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* الهيدر العلوي */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .yasso-badge {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--spectrum-btn);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+    }
+    .brand-name { font-weight: 900; font-size: 17px; line-height: 1.2; }
+    .brand-sub { font-size: 10px; letter-spacing: 1.3px; color: var(--muted); font-weight: 800; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .nav-links a, .nav-links button.nav-tab-btn {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .nav-links a:hover, .nav-links button.nav-tab-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .nav-links button.nav-tab-btn.active {
+      background: var(--spectrum-btn);
+      color: #fff;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
+
+    .glass-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wallet-pill {
+      background: var(--surface-tint);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      color: var(--text);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .bell-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sp-orange);
+      display: none;
+    }
+    .bell-dot.show { display: block; }
+
+    .notif-popover {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      width: 320px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sp-violet);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 14px;
+      z-index: 120;
+      display: none;
+    }
+    .notif-popover.open { display: block; }
+
+    .user-pill {
+      background: var(--spectrum-btn);
+      color: #fff;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-spectrum { background: var(--spectrum-btn); color: #fff; }
+    .btn-spectrum:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-primary { background: var(--sp-blue); color: #fff; }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--sp-violet); color: var(--sp-violet); }
+    .btn-danger { background: var(--err-bg); color: var(--err-text); border: 1px solid rgba(239, 68, 68, 0.25); }
+
+    /* واجهة الزائر قبل تسجيل الدخول */
+    .guest-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* واجهة العضو بعد تسجيل الدخول */
+    .workspace-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 24px 44px;
+      display: none;
+      grid-template-columns: 270px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    body.logged-in .guest-shell { display: none; }
+    body.logged-in .workspace-shell { display: grid; }
+    body.logged-in .guest-only-nav { display: none !important; }
+    body:not(.logged-in) .auth-only-nav { display: none !important; }
+
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sidebar-header {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .side-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .side-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .side-btn.active { background: var(--spectrum-btn); color: #fff; }
+
+    .side-footer-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .main-stage { min-width: 0; }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeInPage 0.18s ease; }
+
+    @keyframes fadeInPage {
+      from { opacity: 0.4; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      color: var(--sp-violet);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-title { font-size: clamp(30px, 4vw, 48px); font-weight: 900; line-height: 1.2; margin-bottom: 14px; }
+    .hero-desc { color: var(--muted); font-size: 15px; margin-bottom: 20px; max-width: 660px; }
+    .hero-cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+
+    .hero-highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .mini-metric {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sp-blue);
+      border-radius: 15px;
+      padding: 14px;
+    }
+    .mini-metric:nth-child(2) { border-top-color: var(--sp-orange); }
+    .mini-metric:nth-child(3) { border-top-color: var(--sp-cyan); }
+    .mini-metric:nth-child(4) { border-top-color: var(--sp-violet); }
+    .mini-metric strong { display: block; font-size: 14px; font-weight: 900; margin-bottom: 2px; }
+    .mini-metric span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+    .why-join-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .why-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--sp-violet);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .why-box:nth-child(2) { border-right-color: var(--sp-cyan); }
+    .why-box:nth-child(3) { border-right-color: var(--sp-orange); }
+    .why-box h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+    .why-box p { font-size: 13px; color: var(--muted); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-right: 14px;
+      border-right: 4px solid var(--sp-violet);
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 24px; font-weight: 900; line-height: 1.3; }
+    .section-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+
+    .profile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .role-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+    .user-name { font-size: 22px; font-weight: 900; line-height: 1.25; }
+    .user-email { font-size: 12.5px; color: var(--muted); }
+
+    .status-pill { padding: 4px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .status-student { background: rgba(37, 99, 235, 0.14); color: var(--sp-blue); }
+    .status-admin { background: var(--warn-bg); color: var(--warn-text); }
+
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .stat-title { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 21px; font-weight: 900; margin-top: 2px; color: var(--sp-blue); }
+    .stat-val.accent { color: var(--sp-violet); }
+
+    .security-note {
+      background: var(--surface-tint);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sp-violet);
+      margin-top: 12px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--spectrum-btn); color: #fff; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .form-control:focus { outline: none; border-color: var(--sp-violet); background: var(--surface); }
+
+    .alert {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .alert.err { background: var(--err-bg); color: var(--err-text); }
+    .alert.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .filters-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-chip {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-chip.active { background: var(--spectrum-btn); color: #fff; border-color: transparent; }
+
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .course-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sp-cyan);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .course-card:nth-child(3n+2) { border-top-color: var(--sp-violet); }
+    .course-card:nth-child(3n) { border-top-color: var(--sp-orange); }
+
+    .course-cover {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: var(--surface-tint);
+      display: block;
+    }
+    .course-body { padding: 18px; flex: 1; }
+    .course-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      color: var(--sp-violet);
+      margin-bottom: 8px;
+    }
+    .course-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+    .course-desc { font-size: 13px; color: var(--muted); }
+    .course-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+    .course-price { font-size: 16.5px; font-weight: 900; color: var(--sp-blue); }
+
+    .forum-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; align-items: start; }
+    .question-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--sp-blue);
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .tag-spectrum {
+      background: var(--surface-tint);
+      color: var(--sp-violet);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11px;
+      border: 1px solid rgba(124, 58, 237, 0.25);
+    }
+    .replies-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .reply-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    .notes-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 20px; align-items: start; }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid #eab308;
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .note-card:nth-child(even) { border-top-color: var(--sp-cyan); }
+    .note-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .note-date { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 11px 12px; text-align: right; }
+    th { color: var(--muted); font-weight: 800; background: var(--surface-soft); }
+
+    .proof-thumb {
+      width: 64px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 220;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--sp-violet);
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.3);
+    }
+    .modal-box.wide-modal { max-width: 800px; }
+
+    .invoice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .invoice-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; }
+    .invoice-table th, .invoice-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    .modal-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+
+    .success-icon-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: var(--spectrum-btn);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .content-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lesson-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1060px) {
+      .workspace-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .side-nav { flex-direction: row; flex-wrap: wrap; }
+      .side-btn { width: auto; }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .forum-layout, .notes-layout, .hero-highlights, .why-join-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spectrum-bar"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <span class="yasso-badge spectrum-text">Yasso</span>
+        <a href="#" class="brand">
+          <div class="brand-logo">ح</div>
+          <div>
+            <div class="brand-name">منصة الحلّوف</div>
+            <div class="brand-sub">ELHALOUF STATION</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- روابط الزائر قبل تسجيل الدخول -->
+      <nav class="nav-links guest-only-nav">
+        <a href="#guest-features">مميزات المنصة</a>
+        <a href="#why-join">ليه تشترك هنا</a>
+        <a href="#guest-auth">تسجيل الدخول / حساب جديد</a>
+      </nav>
+
+      <!-- تبويبات التنقل الواسعة بعد تسجيل الدخول -->
+      <nav class="nav-links auth-only-nav">
+        <button type="button" class="nav-tab-btn active" data-page="home">الرئيسية</button>
+        <button type="button" class="nav-tab-btn" data-page="courses">الكورسات</button>
+        <button type="button" class="nav-tab-btn" data-page="forum">المنتدى العلمي</button>
+        <button type="button" class="nav-tab-btn" data-page="notes">نوتة الطالب</button>
+        <button type="button" class="nav-tab-btn" data-page="wallet">المحفظة والشحن</button>
+        <button type="button" class="nav-tab-btn" data-page="admin" id="nav-admin-tab" style="display:none; color: var(--sp-violet);">لوحة الإدارة</button>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="wallet-pill auth-only-nav" id="nav-wallet-pill">0.00 جنيه</span>
+
+        <button type="button" class="bell-btn auth-only-nav" id="notif-btn" title="الإشعارات">
+          🔔
+          <span class="bell-dot" id="notif-dot"></span>
+        </button>
+
+        <div class="notif-popover" id="notif-popover">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:13px;">إشعارات المنصة</strong>
+            <button type="button" id="clear-notifs-btn" style="background:none; border:none; color:var(--sp-violet); font-size:11.5px; font-weight:800; cursor:pointer;">مسح الكل</button>
+          </div>
+          <div id="notif-list" style="font-size:12.5px; color:var(--muted); max-height:220px; overflow-y:auto;"></div>
+        </div>
+
+        <button type="button" class="glass-pill" id="theme-toggle">داكن</button>
+        <span class="user-pill" id="nav-user-pill" style="display:none;"></span>
+        <button type="button" class="btn btn-outline" id="logout-btn" style="display:none; padding: 7px 13px;">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- واجهة الزائر قبل تسجيل الدخول -->
+  <div class="guest-shell" id="guest-features">
+    <section class="card">
+      <div class="hero-grid" id="guest-auth">
+        <div>
+          <div class="badge">● Yasso · منصة الحلّوف — Elhalouf Station</div>
+          <h1 class="hero-title">طول مانت معانا <span class="spectrum-text">هتفوق</span> متفوق ويانا</h1>
+          <p class="hero-desc">
+            سجّل دخولك أو أنشئ حساباً جديداً لتفتح مساحة المنصة الكاملة بتقسيم واضح ومريح: الكورسات، المنتدى العلمي، نوتة الطالب، والمحفظة.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#why-join" class="btn btn-outline">ليه تشترك هنا؟</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="mini-metric">
+              <strong>حصص وفيديو</strong>
+              <span>شرح منظم + ملفات PDF</span>
+            </div>
+            <div class="mini-metric">
+              <strong>واجبات وامتحانات</strong>
+              <span>تصحيح تفاعلي فوري</span>
+            </div>
+            <div class="mini-metric">
+              <strong>منتدى ونوتة</strong>
+              <span>نقاش علمي وحفظ ملاحظاتك</span>
+            </div>
+            <div class="mini-metric">
+              <strong>محفظة وفاتورة</strong>
+              <span>رصيد حقيقي وتأكيد واضح</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="auth-card" style="padding:22px;">
+          <div class="auth-tabs">
+            <button type="button" class="tab-btn active" id="tab-login">تسجيل الدخول</button>
+            <button type="button" class="tab-btn" id="tab-register">حساب جديد</button>
+          </div>
+
+          <form id="auth-form">
+            <div class="form-group" id="name-group" style="display:none;">
+              <label for="auth-name">الاسم الكامل</label>
+              <input type="text" id="auth-name" class="form-control" placeholder="اكتب اسمك الكامل" />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-email">البريد الإلكتروني</label>
+              <input type="email" id="auth-email" class="form-control" placeholder="example@gmail.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-password">كلمة المرور</label>
+              <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required />
+            </div>
+
+            <button type="submit" class="btn btn-spectrum" id="auth-submit-btn" style="width:100%;">
+              تسجيل الدخول
+            </button>
+          </form>
+
+          <div class="alert" id="auth-alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="why-join">
+      <div class="section-head">
+        <div>
+          <span class="badge" style="margin-bottom:4px;">ليه تشترك هنا؟</span>
+          <h2 class="section-title">مميزات المنصة داخل حسابك</h2>
+          <p class="section-sub">كل قسم له مساحة مستقلة واسعة لتذاكر وتتابع براحتك بدون ازدحام</p>
+        </div>
+      </div>
+
+      <div class="why-join-grid">
+        <div class="why-box">
+          <h3>محتوى تعليمي متكامل</h3>
+          <p>كل كورس يجمع بين صورة الغلاف، فيديو الحصة، ملفات PDF للمراجعة، واجب تفاعلي، وامتحان لتقييم مستواك.</p>
+        </div>
+        <div class="why-box">
+          <h3>متابعة ونقاش مستمر</h3>
+          <p>منتدى علمي لطرح الأسئلة والردود، ونوتة خاصة بكل طالب لحفظ القوانين والملاحظات الدراسية.</p>
+        </div>
+        <div class="why-box">
+          <h3>محفظة وفاتورة آمنة</h3>
+          <p>إرسال طلب شحن مع صورة التحويل لمراجعة الإدارة، وعرض فاتورة واضحة قبل تأكيد الاشتراك.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- واجهة المنصة الواسعة بعد تسجيل الدخول (كل قسم يفتح في مساحته المستقلة) -->
+  <div class="workspace-shell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="spectrum-text" style="font-weight:900; font-size:14px;">أقسام المنصة</span>
+        <span class="tag-spectrum" id="side-role-badge">STUDENT</span>
+      </div>
+
+      <div class="side-nav">
+        <button type="button" class="side-btn active" data-page="home">الرئيسية</button>
+        <button type="button" class="side-btn" data-page="courses">الكورسات</button>
+        <button type="button" class="side-btn" data-page="forum">المنتدى العلمي</button>
+        <button type="button" class="side-btn" data-page="notes">نوتة الطالب</button>
+        <button type="button" class="side-btn" data-page="wallet">المحفظة والشحن</button>
+        <button type="button" class="side-btn" data-page="admin" id="side-admin-tab" style="display:none;">لوحة الإدارة</button>
+      </div>
+
+      <div class="side-footer-box">
+        <div style="font-weight:800; color:var(--text); margin-bottom:4px;">الرصيد الفعلي الحالي</div>
+        <div id="side-wallet-text" style="font-weight:900; color:var(--sp-violet); font-size:14px;">0.00 جنيه</div>
+        <div style="margin-top:6px;">لا يتم إضافة أي رصيد وهمي من الواجهة؛ كل الرصيد يُدار من السيرفر وقاعدة البيانات.</div>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <!-- 1. الرئيسية -->
+      <section class="page-view active" id="page-home">
+        <div class="card">
+          <div class="hero-grid">
+            <div>
+              <div class="badge">● Yasso · منصة الحلّوف — Elhalouf Station</div>
+              <h1 class="hero-title">طول مانت معانا <span class="spectrum-text">هتفوق</span> متفوق ويانا</h1>
+              <p class="hero-desc">
+                اختر القسم الذي تريد الانتقال إليه من القوائم: الكورسات بمحتواها التفاعلي، المنتدى العلمي، نوتة الطالب، أو المحفظة والشحن.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-spectrum" onclick="switchPage('courses')">الدخول إلى الكورسات</button>
+                <button type="button" class="btn btn-outline" onclick="switchPage('forum')">المنتدى العلمي</button>
+                <button type="button" class="btn btn-outline" onclick="switchPage('notes')">نوتة الطالب</button>
+              </div>
+
+              <div class="hero-highlights">
+                <div class="mini-metric">
+                  <strong>حصص وفيديو</strong>
+                  <span>شرح منظم + ملفات PDF</span>
+                </div>
+                <div class="mini-metric">
+                  <strong>واجبات وامتحانات</strong>
+                  <span>تصحيح تفاعلي فوري</span>
+                </div>
+                <div class="mini-metric">
+                  <strong>منتدى ونوتة</strong>
+                  <span>نقاش وحفظ ملاحظاتك</span>
+                </div>
+                <div class="mini-metric">
+                  <strong>محفظة وفاتورة</strong>
+                  <span>رصيد حقيقي وتأكيد واضح</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-box" style="padding:22px;">
+              <div class="profile-top">
+                <div>
+                  <div class="role-label" id="card-role-text">الطالب المسجل</div>
+                  <div class="user-name" id="card-name">—</div>
+                  <div class="user-email" id="card-email">—</div>
+                </div>
+                <span class="status-pill status-student" id="card-status-badge">نشط</span>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <div class="stat-title">كورساتي</div>
+                  <div class="stat-val" id="card-courses-count">0 كورس</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-title">رصيد المحفظة الفعلي</div>
+                  <div class="stat-val accent" id="card-wallet">0.00 جنيه</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-spectrum" style="flex:1;" onclick="switchPage('wallet')">شحن المحفظة</button>
+                <button type="button" class="btn btn-outline" id="refresh-me-btn">تحديث الرصيد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. الكورسات -->
+      <section class="page-view" id="page-courses">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="badge" style="margin-bottom:4px;">المحتوى التعليمي</span>
+              <h2 class="section-title">الكورسات المتاحة</h2>
+              <p class="section-sub">افتح «محتوى الكورس» لعرض الفيديو والـ PDF وحل الواجب التفاعلي والامتحان، أو اضغط «اشتراك» لعرض الفاتورة</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="reload-courses-btn">تحديث الكورسات</button>
+          </div>
+
+          <div class="filters-bar">
+            <button type="button" class="filter-chip active" data-filter="all">الكل</button>
+            <button type="button" class="filter-chip" data-filter="free">مجاني</button>
+            <button type="button" class="filter-chip" data-filter="paid">مدفوع</button>
+          </div>
+
+          <div class="courses-grid" id="courses-list">
+            <div class="course-card"><div class="course-body">جاري تحميل الكورسات...</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. المنتدى العلمي -->
+      <section class="page-view" id="page-forum">
+        <div class="card">
+          <div class="section-head" style="border-right-color: var(--sp-blue);">
+            <div>
+              <span class="badge" style="margin-bottom:4px;">الأسئلة والنقاش</span>
+              <h2 class="section-title">المنتدى العلمي</h2>
+              <p class="section-sub">اطرح سؤالك في أي مادة وتبادل الحلول والملاحظات مع زملائك</p>
+            </div>
+            <input type="text" id="forum-search" class="form-control" placeholder="ابحث عن سؤال أو مادة..." style="max-width:280px;" />
+          </div>
+
+          <div class="forum-layout">
+            <div class="stat-box">
+              <h3 style="font-size:17px; font-weight:900; margin-bottom:12px;">اسأل سؤالاً جديداً</h3>
+              <form id="forum-form">
+                <div class="form-group">
+                  <label for="q-subject">المادة</label>
+                  <select id="q-subject" class="form-control">
+                    <option value="عام">سؤال عام</option>
+                    <option value="رياضيات">رياضيات</option>
+                    <option value="فيزياء">فيزياء</option>
+                    <option value="كيمياء">كيمياء</option>
+                    <option value="أحياء">أحياء</option>
+                    <option value="لغة عربية">لغة عربية</option>
+                    <option value="لغة إنجليزية">لغة إنجليزية</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="q-title">عنوان السؤال</label>
+                  <input type="text" id="q-title" class="form-control" placeholder="اكتب عنواناً واضحاً للسؤال" required />
+                </div>
+                <div class="form-group">
+                  <label for="q-body">نص السؤال</label>
+                  <textarea id="q-body" rows="4" class="form-control" placeholder="اشرح سؤالك أو الخطوة اللي واقف عندها..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">نشر السؤال</button>
+              </form>
+              <div class="alert" id="forum-alert"></div>
+            </div>
+
+            <div class="stat-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="font-size:17px; font-weight:900;">الأسئلة المتداولة</h3>
+                <span class="tag-spectrum" id="forum-count">0 سؤال</span>
+              </div>
+              <div id="forum-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. نوتة الطالب -->
+      <section class="page-view" id="page-notes">
+        <div class="card">
+          <div class="section-head" style="border-right-color: var(--sp-cyan);">
+            <div>
+              <span class="badge" style="margin-bottom:4px;">مساحتك الدراسية</span>
+              <h2 class="section-title">نوتة الطالب</h2>
+              <p class="section-sub">سجّل ملاحظاتك، قوانينك، ومهامك اليومية لتبقى محفوظة في حسابك</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="clear-notes-btn">مسح كل الملاحظات</button>
+          </div>
+
+          <div class="notes-layout">
+            <div class="stat-box">
+              <h3 style="font-size:17px; font-weight:900; margin-bottom:12px;">إضافة ملاحظة</h3>
+              <form id="note-form">
+                <div class="form-group">
+                  <label for="note-title">عنوان الملاحظة</label>
+                  <input type="text" id="note-title" class="form-control" placeholder="مثال: ملخص درس الحركة" required />
+                </div>
+                <div class="form-group">
+                  <label for="note-tag">التصنيف / المادة</label>
+                  <input type="text" id="note-tag" class="form-control" placeholder="مثال: فيزياء أو مراجعة" />
+                </div>
+                <div class="form-group">
+                  <label for="note-content">تفاصيل الملاحظة</label>
+                  <textarea id="note-content" rows="4" class="form-control" placeholder="اكتب كل اللي تحب تسجله هنا..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-spectrum" style="width:100%;">حفظ الملاحظة</button>
+              </form>
+            </div>
+
+            <div class="stat-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="font-size:17px; font-weight:900;">ملاحظاتي</h3>
+                <span class="tag-spectrum" id="notes-count">0 ملاحظة</span>
+              </div>
+              <div class="notes-grid" id="notes-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. المحفظة والشحن -->
+      <section class="page-view" id="page-wallet">
+        <div class="card">
+          <div class="section-head" style="border-right-color: var(--sp-violet);">
+            <div>
+              <span class="badge" style="margin-bottom:4px;">إدارة الرصيد</span>
+              <h2 class="section-title">المحفظة وطلبات الشحن</h2>
+              <p class="section-sub">أرسل طلب شحن مع صورة إثبات التحويل لمراجعة الأدمن واعتماد الرصيد</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="stat-box">
+              <div style="font-size:16px; font-weight:900; margin-bottom:12px;">طلب شحن المحفظة + صورة التحويل</div>
+              <form id="topup-form">
+                <div class="form-group">
+                  <label for="topup-amount">المبلغ (جنيه)</label>
+                  <input type="number" id="topup-amount" class="form-control" placeholder="مثال: 200" min="1" step="0.5" required />
+                </div>
+                <div class="form-group">
+                  <label for="topup-note">رقم عملية التحويل / ملاحظة</label>
+                  <input type="text" id="topup-note" class="form-control" placeholder="رقم العملية أو المحفظة" required />
+                </div>
+                <div class="form-group">
+                  <label for="topup-file">صورة إثبات التحويل</label>
+                  <input type="file" id="topup-file" class="form-control" accept="image/*" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">إرسال طلب الشحن وصورة التحويل</button>
+              </form>
+              <div class="security-note">
+                لا يتم إضافة أي رصيد وهمي أو تلقائي من الواجهة. الرصيد يتحدث فقط بعد اعتماد الطلب وصورة التحويل من الأدمن.
+              </div>
+              <div class="alert" id="topup-alert"></div>
+            </div>
+
+            <div class="stat-box">
+              <div style="font-size:16px; font-weight:900; margin-bottom:12px;">ملخص المحفظة</div>
+              <div class="modal-row">
+                <span>رصيدك الفعلي الحالي:</span>
+                <strong id="wallet-page-balance" style="color:var(--sp-blue);">0.00 جنيه</strong>
+              </div>
+              <div class="modal-row" style="border-bottom:none;">
+                <span>عدد الكورسات المشترك بها:</span>
+                <strong id="wallet-page-courses">0 كورس</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. لوحة الإدارة (للأدمن فقط) -->
+      <section class="page-view" id="page-admin">
+        <div class="card">
+          <div class="section-head" style="border-right-color: var(--sp-orange);">
+            <div>
+              <span class="badge" style="margin-bottom:4px;">لوحة الإدارة · ADMIN</span>
+              <h2 class="section-title">إدارة الكورسات، المستخدمين، وطلبات الشحن</h2>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-spectrum" id="load-topups-btn">طلبات الشحن</button>
+              <button type="button" class="btn btn-primary" id="load-users-btn">عرض المستخدمين</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <form id="create-course-form" class="stat-box">
+              <div style="font-weight:900; font-size:16px; margin-bottom:12px;">إضافة كورس جديد بصورة وسعر حقيقي</div>
+              <div class="form-group">
+                <label for="course-title">عنوان الكورس</label>
+                <input type="text" id="course-title" class="form-control" placeholder="مثال: كورس الفيزياء — الفصل الأول" required />
+              </div>
+              <div class="form-group">
+                <label for="course-price">السعر بالجنيه (0 للمجاني)</label>
+                <input type="number" id="course-price" class="form-control" placeholder="175" min="0" step="0.5" required />
+              </div>
+              <div class="form-group">
+                <label for="course-image-file">صورة غلاف الكورس (من جهازك)</label>
+                <input type="file" id="course-image-file" class="form-control" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label for="course-desc">وصف الكورس</label>
+                <textarea id="course-desc" rows="2" class="form-control" placeholder="اكتب وصفاً مختصراً للكورس"></textarea>
+              </div>
+              <button type="submit" class="btn btn-spectrum" style="width:100%;">حفظ الكورس</button>
+            </form>
+
+            <div class="stat-box">
+              <div style="font-weight:900; font-size:16px; margin-bottom:10px;">قواعد المحفظة والمحتوى</div>
+              <p style="font-size:13px; color:var(--muted);">
+                • طلبات الشحن وصور التحويل تصل هنا في حساب الأدمن للمراجعة والاعتماد.<br />
+                • السعر الذي تدخله عند إنشاء الكورس يُحفظ ويعرض بدقة (أو «مجاني» إذا كان 0).<br />
+                • من زر «محتوى الكورس» على أي كورس يمكنك إضافة فيديو حصة، ملف PDF، واجب تفاعلي، أو امتحان.
+              </p>
+              <div id="admin-feedback" class="alert"></div>
+            </div>
+          </div>
+
+          <div id="topups-table-wrap" style="overflow-x:auto; margin-top:18px;"></div>
+          <div id="users-table-wrap" style="overflow-x:auto; margin-top:18px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة الفاتورة عند الاشتراك -->
+  <div class="modal-overlay" id="enroll-modal">
+    <div class="modal-box">
+      <div class="invoice-header">
+        <div>
+          <span class="badge" style="margin-bottom:2px;">Yasso · فاتورة اشتراك</span>
+          <h3 style="font-size:20px; font-weight:900;">الفاتورة</h3>
+        </div>
+        <strong class="spectrum-text" style="font-size:15px;">ELHALOUF</strong>
+      </div>
+
+      <div class="modal-row">
+        <span>الكورس المطلوب:</span>
+        <strong id="modal-course-title">—</strong>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>سعر الكورس</th>
+            <th>الخصم</th>
+            <th>إجمالي الفاتورة النهائي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="inv-course-price">0.00 جنيه</td>
+            <td>0.00 جنيه</td>
+            <td><strong id="inv-total-price" style="color:var(--sp-violet);">0.00 جنيه</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="modal-row">
+        <span>رصيدك الحالي الفعلي:</span>
+        <strong id="modal-user-wallet" style="color:var(--sp-blue);">0.00 جنيه</strong>
+      </div>
+      <div class="modal-row" style="border-bottom:none;">
+        <span>الرصيد المتوقع بعد الاشتراك:</span>
+        <strong id="modal-after-wallet">0.00 جنيه</strong>
+      </div>
+
+      <div class="alert" id="modal-alert"></div>
+
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button type="button" class="btn btn-spectrum" id="confirm-enroll-btn" style="flex:1;">تأكيد الاشتراك</button>
+        <button type="button" class="btn btn-outline" id="cancel-enroll-btn" style="flex:1;">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد تسجيل الدخول / الحساب الجديد -->
+  <div class="modal-overlay" id="auth-success-modal">
+    <div class="modal-box" style="text-align:center; max-width:390px;">
+      <div class="success-icon-ring">✓</div>
+      <h3 style="font-size:21px; font-weight:900; margin-bottom:6px;" id="auth-success-title">تم تسجيل الدخول بنجاح !</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:18px;" id="auth-success-sub">
+        أهلاً بك في منصة الحلّوف — اضغط حسناً للاستمرار
+      </p>
+      <button type="button" class="btn btn-spectrum" id="close-auth-success-btn" style="min-width:140px;">حسناً</button>
+    </div>
+  </div>
+
+  <!-- نافذة محتوى الكورس -->
+  <div class="modal-overlay" id="course-content-modal">
+    <div class="modal-box wide-modal">
+      <div class="invoice-header">
+        <div>
+          <span class="badge" style="margin-bottom:2px;">محتوى الكورس التفاعلي</span>
+          <h3 style="font-size:20px; font-weight:900;" id="content-modal-title">عنوان الكورس</h3>
+        </div>
+        <button type="button" class="btn btn-outline" id="close-content-modal-btn">إغلاق</button>
+      </div>
+
+      <div class="content-tabs">
+        <button type="button" class="filter-chip active" data-ctab="lessons">الحصص (فيديو + PDF)</button>
+        <button type="button" class="filter-chip" data-ctab="homework">الواجب التفاعلي</button>
+        <button type="button" class="filter-chip" data-ctab="exam">الامتحان</button>
+        <button type="button" class="filter-chip" id="add-content-tab-btn" data-ctab="add" style="display:none;">+ إضافة محتوى (أدمن)</button>
+      </div>
+
+      <div id="content-tab-lessons"></div>
+      <div id="content-tab-homework" style="display:none;"></div>
+      <div id="content-tab-exam" style="display:none;"></div>
+      <div id="content-tab-add" style="display:none;">
+        <form id="add-course-item-form" class="stat-box">
+          <div style="font-weight:900; font-size:15px; margin-bottom:10px;">إضافة عنصر جديد للكورس</div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="form-group">
+              <label for="item-type">نوع العنصر</label>
+              <select id="item-type" class="form-control">
+                <option value="lesson">حصة (فيديو + ملف PDF)</option>
+                <option value="homework">واجب تفاعلي (سؤال واختيارات)</option>
+                <option value="exam">سؤال امتحان (اختيارات ودرجة)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="item-title">عنوان الحصة / السؤال</label>
+              <input type="text" id="item-title" class="form-control" placeholder="مثال: الدرس الأول — قانون نيوتن" required />
+            </div>
+          </div>
+
+          <div id="lesson-fields">
+            <div class="form-group">
+              <label for="item-video-url">رابط الفيديو (يوتيوب أو رابط فيديو مباشر)</label>
+              <input type="text" id="item-video-url" class="form-control" placeholder="https://www.youtube.com/watch?v=... أو رابط mp4" />
+            </div>
+            <div class="form-group">
+              <label for="item-pdf-url">رابط ملف PDF (أو اختر ملف PDF من جهازك)</label>
+              <input type="text" id="item-pdf-url" class="form-control" placeholder="https://example.com/lecture.pdf" style="margin-bottom:6px;" />
+              <input type="file" id="item-pdf-file" class="form-control" accept="application/pdf" />
+            </div>
+          </div>
+
+          <div id="quiz-fields" style="display:none;">
+            <div class="form-group">
+              <label for="item-question-text">نص السؤال</label>
+              <input type="text" id="item-question-text" class="form-control" placeholder="اكتب نص السؤال هنا" />
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label for="opt-0">الاختيار 1</label>
+                <input type="text" id="opt-0" class="form-control" placeholder="الاختيار الأول" />
+              </div>
+              <div class="form-group">
+                <label for="opt-1">الاختيار 2</label>
+                <input type="text" id="opt-1" class="form-control" placeholder="الاختيار الثاني" />
+              </div>
+              <div class="form-group">
+                <label for="opt-2">الاختيار 3</label>
+                <input type="text" id="opt-2" class="form-control" placeholder="الاختيار الثالث" />
+              </div>
+              <div class="form-group">
+                <label for="opt-correct">الاختيار الصحيح</label>
+                <select id="opt-correct" class="form-control">
+                  <option value="0">الاختيار 1</option>
+                  <option value="1">الاختيار 2</option>
+                  <option value="2">الاختيار 3</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-spectrum" style="width:100%;">حفظ العنصر في الكورس</button>
+          <div class="alert" id="content-add-alert"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة صورة التحويل -->
+  <div class="modal-overlay" id="proof-preview-modal">
+    <div class="modal-box" style="text-align:center;">
+      <h3 style="font-size:18px; font-weight:900; margin-bottom:12px;">صورة إثبات التحويل</h3>
+      <img id="proof-preview-img" src="" alt="صورة التحويل" style="max-width:100%; max-height:420px; border-radius:12px; margin-bottom:14px;" />
+      <button type="button" class="btn btn-outline" id="close-proof-modal-btn" style="width:100%;">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:4000";
+    let authMode = "login";
+    let currentUser = null;
+    let allCourses = [];
+    let currentFilter = "all";
+    let pendingEnrollCourse = null;
+    let activeContentCourse = null;
+    let notifications = [];
+
+    const FORUM_STORAGE_KEY = "elhalouf_forum_questions_v1";
+    const COURSE_COVERS_KEY = "elhalouf_course_covers_v1";
+    const COURSE_CONTENT_KEY = "elhalouf_course_content_v1";
+    const TOPUP_PROOFS_KEY = "elhalouf_topup_proofs_v1";
+
+    const els = {
+      themeToggle: document.getElementById("theme-toggle"),
+      navWalletPill: document.getElementById("nav-wallet-pill"),
+      sideWalletText: document.getElementById("side-wallet-text"),
+      sideRoleBadge: document.getElementById("side-role-badge"),
+      notifBtn: document.getElementById("notif-btn"),
+      notifDot: document.getElementById("notif-dot"),
+      notifPopover: document.getElementById("notif-popover"),
+      notifList: document.getElementById("notif-list"),
+      clearNotifsBtn: document.getElementById("clear-notifs-btn"),
+      navUserPill: document.getElementById("nav-user-pill"),
+      navAdminTab: document.getElementById("nav-admin-tab"),
+      sideAdminTab: document.getElementById("side-admin-tab"),
+      logoutBtn: document.getElementById("logout-btn"),
+      cardRoleText: document.getElementById("card-role-text"),
+      cardName: document.getElementById("card-name"),
+      cardEmail: document.getElementById("card-email"),
+      cardStatusBadge: document.getElementById("card-status-badge"),
+      cardCoursesCount: document.getElementById("card-courses-count"),
+      cardWallet: document.getElementById("card-wallet"),
+      walletPageBalance: document.getElementById("wallet-page-balance"),
+      walletPageCourses: document.getElementById("wallet-page-courses"),
+      refreshMeBtn: document.getElementById("refresh-me-btn"),
+      topupForm: document.getElementById("topup-form"),
+      topupAmount: document.getElementById("topup-amount"),
+      topupNote: document.getElementById("topup-note"),
+      topupFile: document.getElementById("topup-file"),
+      topupAlert: document.getElementById("topup-alert"),
+      tabLogin: document.getElementById("tab-login"),
+      tabRegister: document.getElementById("tab-register"),
+      authForm: document.getElementById("auth-form"),
+      nameGroup: document.getElementById("name-group"),
+      authName: document.getElementById("auth-name"),
+      authEmail: document.getElementById("auth-email"),
+      authPassword: document.getElementById("auth-password"),
+      authSubmitBtn: document.getElementById("auth-submit-btn"),
+      authAlert: document.getElementById("auth-alert"),
+      coursesList: document.getElementById("courses-list"),
+      reloadCoursesBtn: document.getElementById("reload-courses-btn"),
+      createCourseForm: document.getElementById("create-course-form"),
+      courseTitle: document.getElementById("course-title"),
+      coursePrice: document.getElementById("course-price"),
+      courseImageFile: document.getElementById("course-image-file"),
+      courseDesc: document.getElementById("course-desc"),
+      adminFeedback: document.getElementById("admin-feedback"),
+      loadTopupsBtn: document.getElementById("load-topups-btn"),
+      topupsTableWrap: document.getElementById("topups-table-wrap"),
+      loadUsersBtn: document.getElementById("load-users-btn"),
+      usersTableWrap: document.getElementById("users-table-wrap"),
+      forumForm: document.getElementById("forum-form"),
+      qSubject: document.getElementById("q-subject"),
+      qTitle: document.getElementById("q-title"),
+      qBody: document.getElementById("q-body"),
+      forumAlert: document.getElementById("forum-alert"),
+      forumSearch: document.getElementById("forum-search"),
+      forumList: document.getElementById("forum-list"),
+      forumCount: document.getElementById("forum-count"),
+      noteForm: document.getElementById("note-form"),
+      noteTitle: document.getElementById("note-title"),
+      noteTag: document.getElementById("note-tag"),
+      noteContent: document.getElementById("note-content"),
+      notesList: document.getElementById("notes-list"),
+      notesCount: document.getElementById("notes-count"),
+      clearNotesBtn: document.getElementById("clear-notes-btn"),
+      enrollModal: document.getElementById("enroll-modal"),
+      modalCourseTitle: document.getElementById("modal-course-title"),
+      invCoursePrice: document.getElementById("inv-course-price"),
+      invTotalPrice: document.getElementById("inv-total-price"),
+      modalUserWallet: document.getElementById("modal-user-wallet"),
+      modalAfterWallet: document.getElementById("modal-after-wallet"),
+      modalAlert: document.getElementById("modal-alert"),
+      confirmEnrollBtn: document.getElementById("confirm-enroll-btn"),
+      cancelEnrollBtn: document.getElementById("cancel-enroll-btn"),
+      authSuccessModal: document.getElementById("auth-success-modal"),
+      authSuccessTitle: document.getElementById("auth-success-title"),
+      authSuccessSub: document.getElementById("auth-success-sub"),
+      closeAuthSuccessBtn: document.getElementById("close-auth-success-btn"),
+      courseContentModal: document.getElementById("course-content-modal"),
+      contentModalTitle: document.getElementById("content-modal-title"),
+      closeContentModalBtn: document.getElementById("close-content-modal-btn"),
+      addContentTabBtn: document.getElementById("add-content-tab-btn"),
+      contentTabLessons: document.getElementById("content-tab-lessons"),
+      contentTabHomework: document.getElementById("content-tab-homework"),
+      contentTabExam: document.getElementById("content-tab-exam"),
+      contentTabAdd: document.getElementById("content-tab-add"),
+      addCourseItemForm: document.getElementById("add-course-item-form"),
+      itemType: document.getElementById("item-type"),
+      itemTitle: document.getElementById("item-title"),
+      itemVideoUrl: document.getElementById("item-video-url"),
+      itemPdfUrl: document.getElementById("item-pdf-url"),
+      itemPdfFile: document.getElementById("item-pdf-file"),
+      lessonFields: document.getElementById("lesson-fields"),
+      quizFields: document.getElementById("quiz-fields"),
+      itemQuestionText: document.getElementById("item-question-text"),
+      opt0: document.getElementById("opt-0"),
+      opt1: document.getElementById("opt-1"),
+      opt2: document.getElementById("opt-2"),
+      optCorrect: document.getElementById("opt-correct"),
+      contentAddAlert: document.getElementById("content-add-alert"),
+      proofPreviewModal: document.getElementById("proof-preview-modal"),
+      proofPreviewImg: document.getElementById("proof-preview-img"),
+      closeProofModalBtn: document.getElementById("close-proof-modal-btn"),
+    };
+
+    window.switchPage = function (pageName) {
+      document.querySelectorAll(".page-view").forEach((v) => {
+        v.classList.toggle("active", v.id === `page-${pageName}`);
+      });
+      document.querySelectorAll(".side-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === pageName);
+      });
+      document.querySelectorAll(".nav-tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === pageName);
+      });
+    };
+
+    document.querySelectorAll(".side-btn, .nav-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.page) switchPage(btn.dataset.page);
+      });
+    });
+
+    function getToken() { return localStorage.getItem("token") || ""; }
+    function setToken(token) { token ? localStorage.setItem("token", token) : localStorage.removeItem("token"); }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readJsonMap(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : {};
+      } catch { return {}; }
+    }
+
+    function writeJsonMap(key, map) { localStorage.setItem(key, JSON.stringify(map)); }
+
+    function getCoursePrice(course) {
+      const raw = course?.priceEgp ?? course?.price ?? 0;
+      const num = Number(raw);
+      return Number.isFinite(num) && num >= 0 ? num : 0;
+    }
+
+    function getCourseCover(course) {
+      const covers = readJsonMap(COURSE_COVERS_KEY);
+      return course.coverUrl || course.imageUrl || covers[String(course.id)] || "";
+    }
+
+    function getCourseBundle(courseId) {
+      const all = readJsonMap(COURSE_CONTENT_KEY);
+      return all[String(courseId)] || { lessons: [], homework: [], exam: [] };
+    }
+
+    function saveCourseBundle(courseId, bundle) {
+      const all = readJsonMap(COURSE_CONTENT_KEY);
+      all[String(courseId)] = bundle;
+      writeJsonMap(COURSE_CONTENT_KEY, all);
+    }
+
+    function getEmbedVideoHtml(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return "";
+      const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" style="width:100%; height:250px; border-radius:12px; border:none; margin-top:8px;" allowfullscreen></iframe>`;
+      }
+      return `<video src="${escapeHtml(clean)}" controls style="width:100%; max-height:250px; border-radius:12px; margin-top:8px;"></video>`;
+    }
+
+    function pushNotification(text) {
+      notifications.unshift({
+        id: String(Date.now() + Math.random()),
+        text,
+        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }),
+      });
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      els.notifDot.classList.toggle("show", notifications.length > 0);
+      if (!notifications.length) {
+        els.notifList.innerHTML = `<div style="padding:8px 0;">لا توجد إشعارات جديدة حالياً.</div>`;
+        return;
+      }
+      els.notifList.innerHTML = notifications.map((n) => `
+        <div style="padding:8px 0; border-bottom:1px solid var(--border); color:var(--text);">
+          <div>${escapeHtml(n.text)}</div>
+          <div style="font-size:10.5px; color:var(--muted);">${escapeHtml(n.time)}</div>
+        </div>
+      `).join("");
+    }
+
+    els.notifBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      els.notifPopover.classList.toggle("open");
+    });
+
+    els.clearNotifsBtn.addEventListener("click", () => {
+      notifications = [];
+      renderNotifications();
+    });
+
+    document.addEventListener("click", () => { els.notifPopover.classList.remove("open"); });
+    els.notifPopover.addEventListener("click", (e) => e.stopPropagation());
+
+    function openAuthSuccessModal(mode) {
+      if (mode === "register") {
+        els.authSuccessTitle.textContent = "تم إنشاء الحساب بنجاح !";
+        els.authSuccessSub.textContent = "أصبحت كل أقسام المنصة متاحة في حسابك — اضغط حسناً للاستمرار";
+      } else {
+        els.authSuccessTitle.textContent = "تم تسجيل الدخول بنجاح !";
+        els.authSuccessSub.textContent = "أهلاً بك في منصة الحلّوف — اضغط حسناً للاستمرار";
+      }
+      els.authSuccessModal.classList.add("open");
+    }
+
+    els.closeAuthSuccessBtn.addEventListener("click", () => {
+      els.authSuccessModal.classList.remove("open");
+    });
+
+    async function apiFetch(path, options = {}) {
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      const token = getToken();
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const res = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers,
+        credentials: "include",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `خطأ في الطلب (${res.status})`);
+      return data;
+    }
+
+    function showAlert(el, msg, type = "ok") {
+      el.textContent = msg;
+      el.className = `alert show ${type}`;
+    }
+
+    function hideAlert(el) {
+      el.className = "alert";
+      el.textContent = "";
+    }
+
+    function getNotesKey() {
+      const id = currentUser?.email || "guest";
+      return `elhalouf_notes_${id}`;
+    }
+
+    function getWalletBalance() {
+      return Number(currentUser?.walletEgp ?? currentUser?.wallet ?? 0);
+    }
+
+    function renderUserState(user) {
+      currentUser = user || null;
+      const isAdmin = String(currentUser?.role || "").toUpperCase() === "ADMIN";
+      const walletVal = getWalletBalance().toFixed(2);
+
+      els.navWalletPill.textContent = `${walletVal} جنيه`;
+      els.sideWalletText.textContent = `${walletVal} جنيه`;
+      els.walletPageBalance.textContent = `${walletVal} جنيه`;
+
+      if (!currentUser) {
+        document.body.classList.remove("logged-in");
+        els.navUserPill.style.display = "none";
+        els.logoutBtn.style.display = "none";
+        els.navAdminTab.style.display = "none";
+        els.sideAdminTab.style.display = "none";
+        return;
+      }
+
+      document.body.classList.add("logged-in");
+      els.navUserPill.style.display = "inline-flex";
+      els.logoutBtn.style.display = "inline-flex";
+
+      const displayName = currentUser.name || currentUser.email;
+      const coursesCount = Array.isArray(currentUser.enrollments)
+        ? currentUser.enrollments.length
+        : Number(currentUser.coursesCount ?? 0);
+
+      els.navUserPill.textContent = isAdmin ? `أدمن: ${displayName}` : displayName;
+      els.sideRoleBadge.textContent = isAdmin ? "ADMIN" : "STUDENT";
+      els.cardRoleText.textContent = isAdmin ? "مدير المنصة (ADMIN)" : "الطالب المسجل (STUDENT)";
+      els.cardName.textContent = displayName;
+      els.cardEmail.textContent = currentUser.email || "";
+      els.cardWallet.textContent = `${walletVal} جنيه`;
+      els.cardCoursesCount.textContent = `${coursesCount} كورس`;
+      els.walletPageCourses.textContent = `${coursesCount} كورس`;
+      els.cardStatusBadge.textContent = isAdmin ? "ADMIN" : "نشط";
+      els.cardStatusBadge.className = `status-pill ${isAdmin ? "status-admin" : "status-student"}`;
+
+      if (isAdmin) {
+        els.navAdminTab.style.display = "inline-block";
+        els.sideAdminTab.style.display = "flex";
+        loadTopups();
+      } else {
+        els.navAdminTab.style.display = "none";
+        els.sideAdminTab.style.display = "none";
+      }
+
+      renderCourses();
+      renderNotes();
+      renderForum();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      hideAlert(els.authAlert);
+      if (mode === "login") {
+        els.tabLogin.classList.add("active");
+        els.tabRegister.classList.remove("active");
+        els.nameGroup.style.display = "none";
+        els.authSubmitBtn.textContent = "تسجيل الدخول";
+      } else {
+        els.tabRegister.classList.add("active");
+        els.tabLogin.classList.remove("active");
+        els.nameGroup.style.display = "block";
+        els.authSubmitBtn.textContent = "إنشاء حساب جديد";
+      }
+    }
+
+    function renderCourses() {
+      const filtered = allCourses.filter((c) => {
+        const price = getCoursePrice(c);
+        if (currentFilter === "free") return price === 0;
+        if (currentFilter === "paid") return price > 0;
+        return true;
+      });
+
+      if (!filtered.length) {
+        els.coursesList.innerHTML = `<div class="course-card"><div class="course-body">لا توجد كورسات مطابقة حالياً.</div></div>`;
+        return;
+      }
+
+      els.coursesList.innerHTML = filtered.map((course) => {
+        const id = course.id || "";
+        const title = course.title || course.name || "كورس بدون عنوان";
+        const desc = course.description || "شرح متكامل، ملفات PDF، واجبات تفاعلية، وامتحانات.";
+        const price = getCoursePrice(course);
+        const cover = getCourseCover(course);
+        const isAdmin = String(currentUser?.role || "").toUpperCase() === "ADMIN";
+
+        return `
+          <div class="course-card">
+            ${cover ? `<img class="course-cover" src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" />` : `<div class="course-cover" style="display:grid; place-items:center; font-weight:900; color:var(--sp-violet);">Yasso · كورس</div>`}
+            <div class="course-body">
+              <span class="course-tag">${price === 0 ? "مجاني" : "كورس تدريبي"}</span>
+              <h3 class="course-title">${escapeHtml(title)}</h3>
+              <p class="course-desc">${escapeHtml(desc)}</p>
+            </div>
+            <div class="course-foot">
+              <span class="course-price">${price === 0 ? "مجاني" : `${price.toFixed(2)} جنيه`}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" onclick="openCourseContent('${id}')">محتوى الكورس</button>
+                <button type="button" class="btn btn-primary" onclick="openEnrollModal('${id}')">اشتراك</button>
+                ${isAdmin && id ? `<button type="button" class="btn btn-danger" onclick="deleteCourse('${id}')">حذف</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchContentTab(tabName) {
+      document.querySelectorAll(".content-tabs .filter-chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.ctab === tabName);
+      });
+      els.contentTabLessons.style.display = tabName === "lessons" ? "block" : "none";
+      els.contentTabHomework.style.display = tabName === "homework" ? "block" : "none";
+      els.contentTabExam.style.display = tabName === "exam" ? "block" : "none";
+      els.contentTabAdd.style.display = tabName === "add" ? "block" : "none";
+    }
+
+    document.querySelectorAll(".content-tabs .filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => switchContentTab(btn.dataset.ctab));
+    });
+
+    function renderCourseContentTabs() {
+      if (!activeContentCourse) return;
+      const bundle = getCourseBundle(activeContentCourse.id);
+
+      if (!bundle.lessons.length) {
+        els.contentTabLessons.innerHTML = `<p style="color:var(--muted); font-size:13px;">لا توجد حصص مضافة لهذا الكورس بعد.</p>`;
+      } else {
+        els.contentTabLessons.innerHTML = bundle.lessons.map((l) => `
+          <div class="lesson-item">
+            <div style="font-weight:900; font-size:15px;">${escapeHtml(l.title)}</div>
+            ${l.videoUrl ? getEmbedVideoHtml(l.videoUrl) : `<div style="font-size:12px; color:var(--muted);">لا يوجد فيديو مضاف</div>`}
+            ${l.pdfData ? `<div style="margin-top:10px;"><a href="${escapeHtml(l.pdfData)}" download="${escapeHtml(l.pdfName || "lecture.pdf")}" class="btn btn-outline">تحميل ملف PDF</a></div>` : (l.pdfUrl ? `<div style="margin-top:10px;"><a href="${escapeHtml(l.pdfUrl)}" target="_blank" rel="noopener" class="btn btn-outline">فتح ملف PDF</a></div>` : "")}
+          </div>
+        `).join("");
+      }
+
+      renderInteractiveQuiz(bundle.homework || [], els.contentTabHomework, "الواجب التفاعلي");
+      renderInteractiveQuiz(bundle.exam || [], els.contentTabExam, "الامتحان");
+    }
+
+    function renderInteractiveQuiz(questions, container, label) {
+      if (!questions.length) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:13px;">لا توجد أسئلة مضافة في ${escapeHtml(label)} بعد.</p>`;
+        return;
+      }
+
+      const formId = `quiz-form-${label.replace(/\s+/g, "-")}`;
+      container.innerHTML = `
+        <form id="${formId}">
+          ${questions.map((q, idx) => `
+            <div class="lesson-item">
+              <div style="font-weight:900; font-size:14px; margin-bottom:8px;">${idx + 1}. ${escapeHtml(q.question)}</div>
+              ${(q.options || []).map((opt, oIdx) => `
+                <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px; cursor:pointer;">
+                  <input type="radio" name="q_${idx}" value="${oIdx}" required />
+                  <span>${escapeHtml(opt)}</span>
+                </label>
+              `).join("")}
+            </div>
+          `).join("")}
+          <button type="submit" class="btn btn-spectrum">تسليم ${escapeHtml(label)} وتصحيح النتيجة</button>
+          <div class="alert" id="${formId}-res"></div>
+        </form>
+      `;
+
+      const formEl = document.getElementById(formId);
+      const resEl = document.getElementById(`${formId}-res`);
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let score = 0;
+        questions.forEach((q, idx) => {
+          const checked = formEl.querySelector(`input[name="q_${idx}"]:checked`);
+          if (checked && Number(checked.value) === Number(q.correctIndex)) {
+            score += 1;
+          }
+        });
+        showAlert(resEl, `نتيجتك في ${label}: ${score} من ${questions.length}`, "ok");
+      });
+    }
+
+    window.openCourseContent = function (courseId) {
+      const course = allCourses.find((c) => String(c.id) === String(courseId));
+      if (!course) return;
+      activeContentCourse = course;
+      els.contentModalTitle.textContent = course.title || course.name || "محتوى الكورس";
+      const isAdmin = String(currentUser?.role || "").toUpperCase() === "ADMIN";
+      els.addContentTabBtn.style.display = isAdmin ? "inline-flex" : "none";
+      hideAlert(els.contentAddAlert);
+      renderCourseContentTabs();
+      switchContentTab("lessons");
+      els.courseContentModal.classList.add("open");
+    };
+
+    els.closeContentModalBtn.addEventListener("click", () => {
+      activeContentCourse = null;
+      els.courseContentModal.classList.remove("open");
+    });
+
+    els.itemType.addEventListener("change", () => {
+      const isLesson = els.itemType.value === "lesson";
+      els.lessonFields.style.display = isLesson ? "block" : "none";
+      els.quizFields.style.display = isLesson ? "none" : "block";
+    });
+
+    els.addCourseItemForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeContentCourse) return;
+      hideAlert(els.contentAddAlert);
+
+      const type = els.itemType.value;
+      const title = els.itemTitle.value.trim();
+      const bundle = getCourseBundle(activeContentCourse.id);
+
+      try {
+        if (type === "lesson") {
+          const videoUrl = els.itemVideoUrl.value.trim();
+          const pdfUrl = els.itemPdfUrl.value.trim();
+          const pdfFile = els.itemPdfFile.files?.[0];
+          const pdfData = pdfFile ? await fileToDataUrl(pdfFile) : "";
+          bundle.lessons.push({
+            title,
+            videoUrl,
+            pdfUrl,
+            pdfData,
+            pdfName: pdfFile?.name || "",
+          });
+        } else {
+          const question = els.itemQuestionText.value.trim();
+          const options = [els.opt0.value.trim(), els.opt1.value.trim(), els.opt2.value.trim()].filter(Boolean);
+          const correctIndex = Number(els.optCorrect.value || 0);
+          if (!question || options.length < 2) {
+            showAlert(els.contentAddAlert, "أدخل نص السؤال واختيارين على الأقل.", "err");
+            return;
+          }
+          const targetArr = type === "homework" ? bundle.homework : bundle.exam;
+          targetArr.push({ question, options, correctIndex });
+        }
+
+        saveCourseBundle(activeContentCourse.id, bundle);
+        els.addCourseItemForm.reset();
+        showAlert(els.contentAddAlert, "تم حفظ العنصر في محتوى الكورس بنجاح!", "ok");
+        renderCourseContentTabs();
+      } catch (err) {
+        showAlert(els.contentAddAlert, err.message, "err");
+      }
+    });
+
+    window.openEnrollModal = function (courseId) {
+      if (!currentUser) return;
+      const course = allCourses.find((c) => String(c.id) === String(courseId));
+      if (!course) return;
+
+      pendingEnrollCourse = course;
+      const price = getCoursePrice(course);
+      const wallet = getWalletBalance();
+      const remaining = wallet - price;
+
+      els.modalCourseTitle.textContent = course.title || course.name || "كورس";
+      els.invCoursePrice.textContent = `${price.toFixed(2)} جنيه`;
+      els.invTotalPrice.textContent = price === 0 ? "مجاني (0.00 جنيه)" : `${price.toFixed(2)} جنيه`;
+      els.modalUserWallet.textContent = `${wallet.toFixed(2)} جنيه`;
+      els.modalAfterWallet.textContent = `${remaining.toFixed(2)} جنيه`;
+      hideAlert(els.modalAlert);
+      els.confirmEnrollBtn.disabled = false;
+
+      if (price > wallet) {
+        els.confirmEnrollBtn.disabled = true;
+        showAlert(
+          els.modalAlert,
+          `رصيدك الفعلي (${wallet.toFixed(2)} جنيه) غير كافٍ لسعر الفاتورة (${price.toFixed(2)} جنيه). أرسل طلب شحن وانتظر اعتماد الإدارة.`,
+          "err"
+        );
+      }
+
+      els.enrollModal.classList.add("open");
+    };
+
+    els.cancelEnrollBtn.addEventListener("click", () => {
+      pendingEnrollCourse = null;
+      els.enrollModal.classList.remove("open");
+    });
+
+    els.confirmEnrollBtn.addEventListener("click", async () => {
+      if (!pendingEnrollCourse) return;
+      const price = getCoursePrice(pendingEnrollCourse);
+      if (price > getWalletBalance()) {
+        showAlert(els.modalAlert, "الرصيد غير كافٍ لإتمام الفاتورة.", "err");
+        return;
+      }
+
+      els.confirmEnrollBtn.disabled = true;
+      hideAlert(els.modalAlert);
+
+      try {
+        const res = await apiFetch(`/api/courses/${pendingEnrollCourse.id}/enroll`, { method: "POST" });
+        const msg = res?.message || `تم تأكيد الاشتراك في كورس "${pendingEnrollCourse.title || "كورس"}" وخصم ${price.toFixed(2)} جنيه بنجاح!`;
+        showAlert(els.modalAlert, msg, "ok");
+        pushNotification(msg);
+        await fetchMe();
+      } catch (err) {
+        showAlert(els.modalAlert, err.message || "حدث خطأ أثناء تأكيد الاشتراك.", "err");
+        els.confirmEnrollBtn.disabled = false;
+      }
+    });
+
+    function loadForumQuestions() {
+      try {
+        const raw = localStorage.getItem(FORUM_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch { return []; }
+    }
+
+    function saveForumQuestions(list) { localStorage.setItem(FORUM_STORAGE_KEY, JSON.stringify(list)); }
+
+    function renderForum() {
+      const query = (els.forumSearch.value || "").trim().toLowerCase();
+      const all = loadForumQuestions();
+      const filtered = all.filter((q) => !query || (q.title || "").toLowerCase().includes(query) || (q.body || "").toLowerCase().includes(query) || (q.subject || "").toLowerCase().includes(query));
+
+      els.forumCount.textContent = `${filtered.length} سؤال`;
+      if (!filtered.length) {
+        els.forumList.innerHTML = `<p style="color:var(--muted); font-size:13px;">لا توجد أسئلة منشورة بعد.</p>`;
+        return;
+      }
+
+      const isAdmin = String(currentUser?.role || "").toUpperCase() === "ADMIN";
+      els.forumList.innerHTML = filtered.map((q) => `
+        <div class="question-item">
+          <div class="question-meta">
+            <div>
+              <span class="tag-spectrum">${escapeHtml(q.subject)}</span>
+              <strong style="margin-right:6px; color:var(--text);">${escapeHtml(q.author)}</strong>
+            </div>
+            <div>
+              <span>${escapeHtml(q.date)}</span>
+              ${isAdmin ? `<button type="button" class="btn btn-danger" style="padding:2px 8px; font-size:11px; margin-right:6px;" onclick="deleteQuestion('${q.id}')">حذف</button>` : ""}
+            </div>
+          </div>
+          <h4 style="font-size:15.5px; font-weight:900; margin-bottom:4px;">${escapeHtml(q.title)}</h4>
+          <p style="font-size:13px; color:var(--muted);">${escapeHtml(q.body)}</p>
+          <div class="replies-box">
+            ${(q.replies || []).map((r) => `<div class="reply-item"><strong>${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}</div>`).join("")}
+            <form onsubmit="addReply(event, '${q.id}')" style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" class="form-control" placeholder="اكتب ردك هنا..." style="padding:7px 10px; font-size:12.5px;" required />
+              <button type="submit" class="btn btn-outline" style="padding:7px 12px; font-size:12px;">رد</button>
+            </form>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.addReply = function (e, qId) {
+      e.preventDefault();
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+      const list = loadForumQuestions();
+      const target = list.find((q) => q.id === qId);
+      if (!target) return;
+      target.replies = target.replies || [];
+      target.replies.push({ author: currentUser?.name || currentUser?.email || "طالب", text });
+      saveForumQuestions(list);
+      renderForum();
+    };
+
+    window.deleteQuestion = function (qId) {
+      if (!confirm("هل تريد حذف هذا السؤال؟")) return;
+      saveForumQuestions(loadForumQuestions().filter((q) => q.id !== qId));
+      renderForum();
+    };
+
+    els.forumForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const list = loadForumQuestions();
+      list.unshift({
+        id: String(Date.now()),
+        subject: els.qSubject.value,
+        title: els.qTitle.value.trim(),
+        body: els.qBody.value.trim(),
+        author: currentUser?.name || currentUser?.email || "طالب",
+        date: new Date().toLocaleDateString("ar-EG"),
+        replies: [],
+      });
+      saveForumQuestions(list);
+      els.forumForm.reset();
+      showAlert(els.forumAlert, "تم نشر سؤالك في المنتدى العلمي.", "ok");
+      renderForum();
+    });
+
+    els.forumSearch.addEventListener("input", renderForum);
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(getNotesKey());
+        return raw ? JSON.parse(raw) : [];
+      } catch { return []; }
+    }
+
+    function saveNotes(list) { localStorage.setItem(getNotesKey(), JSON.stringify(list)); }
+
+    function renderNotes() {
+      const notes = loadNotes();
+      els.notesCount.textContent = `${notes.length} ملاحظة`;
+      if (!notes.length) {
+        els.notesList.innerHTML = `<p style="color:var(--muted); font-size:13px;">لا توجد ملاحظات مسجلة بعد.</p>`;
+        return;
+      }
+
+      els.notesList.innerHTML = notes.map((n) => `
+        <div class="note-card">
+          <div>
+            <div class="note-head">
+              <strong style="font-size:14.5px;">${escapeHtml(n.title)}</strong>
+              <button type="button" onclick="deleteNote('${n.id}')" style="background:none; border:none; cursor:pointer; color:var(--err-text); font-weight:900;">✕</button>
+            </div>
+            ${n.tag ? `<div style="font-size:11px; font-weight:800; color:var(--sp-violet); margin:2px 0;"># ${escapeHtml(n.tag)}</div>` : ""}
+            <p style="font-size:12.5px; white-space:pre-wrap; margin-top:4px;">${escapeHtml(n.content)}</p>
+          </div>
+          <div class="note-date">${escapeHtml(n.date)}</div>
+        </div>
+      `).join("");
+    }
+
+    window.deleteNote = function (id) {
+      saveNotes(loadNotes().filter((n) => n.id !== id));
+      renderNotes();
+    };
+
+    els.noteForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const notes = loadNotes();
+      notes.unshift({
+        id: String(Date.now()),
+        title: els.noteTitle.value.trim(),
+        tag: els.noteTag.value.trim(),
+        content: els.noteContent.value.trim(),
+        date: new Date().toLocaleString("ar-EG"),
+      });
+      saveNotes(notes);
+      els.noteForm.reset();
+      renderNotes();
+    });
+
+    els.clearNotesBtn.addEventListener("click", () => {
+      if (!loadNotes().length) return;
+      if (!confirm("هل تريد مسح جميع الملاحظات؟")) return;
+      saveNotes([]);
+      renderNotes();
+    });
+
+    async function fetchMe() {
+      try {
+        const data = await apiFetch("/api/auth/me");
+        if (data.user) {
+          renderUserState(data.user);
+        }
+      } catch {
+        renderUserState(null);
+      }
+    }
+
+    async function loadCourses() {
+      try {
+        const data = await apiFetch("/api/courses");
+        allCourses = Array.isArray(data) ? data : (data.courses || data.data || []);
+        renderCourses();
+      } catch {
+        els.coursesList.innerHTML = `<div class="course-card"><div class="course-body">تعذر جلب الكورسات. تأكد من تشغيل السيرفر على localhost:4000.</div></div>`;
+      }
+    }
+
+    window.deleteCourse = async function (courseId) {
+      if (!confirm("هل تريد حذف هذا الكورس؟")) return;
+      try {
+        await apiFetch(`/api/courses/${courseId}`, { method: "DELETE" });
+        showAlert(els.adminFeedback, "تم حذف الكورس.", "ok");
+        await loadCourses();
+      } catch (err) {
+        showAlert(els.adminFeedback, err.message, "err");
+      }
+    };
+
+    document.querySelectorAll(".filter-chip[data-filter]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip[data-filter]").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderCourses();
+      });
+    });
+
+    els.tabLogin.addEventListener("click", () => setAuthMode("login"));
+    els.tabRegister.addEventListener("click", () => setAuthMode("register"));
+
+    els.authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(els.authAlert);
+      els.authSubmitBtn.disabled = true;
+
+      const submittedMode = authMode;
+      const payload = { email: els.authEmail.value.trim(), password: els.authPassword.value };
+      if (submittedMode === "register") payload.name = els.authName.value.trim();
+
+      try {
+        const endpoint = submittedMode === "login" ? "/api/auth/login" : "/api/auth/register";
+        const data = await apiFetch(endpoint, { method: "POST", body: JSON.stringify(payload) });
+        if (data.token) setToken(data.token);
+        switchPage("home");
+        await fetchMe();
+        openAuthSuccessModal(submittedMode);
+        pushNotification(submittedMode === "register" ? "تم إنشاء الحساب بنجاح" : "تم تسجيل الدخول بنجاح");
+      } catch (err) {
+        showAlert(els.authAlert, err.message, "err");
+      } finally {
+        els.authSubmitBtn.disabled = false;
+      }
+    });
+
+    els.topupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(els.topupAlert);
+      const amount = Number(els.topupAmount.value);
+      const note = els.topupNote.value.trim();
+      const file = els.topupFile.files?.[0];
+
+      if (!amount || amount <= 0) {
+        showAlert(els.topupAlert, "أدخل مبلغاً صحيحاً أكبر من صفر.", "err");
+        return;
+      }
+
+      try {
+        const proofDataUrl = file ? await fileToDataUrl(file) : "";
+        const createdRes = await apiFetch("/api/payments/topup", {
+          method: "POST",
+          body: JSON.stringify({
+            amount,
+            note,
+            proofUrl: proofDataUrl ? "uploaded-image" : "manual-transfer",
+          }),
+        });
+
+        const reqId = createdRes?.request?.id;
+        if (reqId && proofDataUrl) {
+          const proofs = readJsonMap(TOPUP_PROOFS_KEY);
+          proofs[String(reqId)] = proofDataUrl;
+          writeJsonMap(TOPUP_PROOFS_KEY, proofs);
+        }
+
+        showAlert(
+          els.topupAlert,
+          "تم إرسال طلب الشحن وصورة التحويل إلى حساب الأدمن وهو قيد المراجعة. لن يضاف أي رصيد إلا بعد موافقة الأدمن.",
+          "warn"
+        );
+        pushNotification(`تم إرسال طلب شحن بقيمة ${amount.toFixed(2)} جنيه`);
+        els.topupForm.reset();
+      } catch (err) {
+        showAlert(els.topupAlert, err.message, "err");
+      }
+    });
+
+    window.previewTopupProof = function (src) {
+      els.proofPreviewImg.src = src;
+      els.proofPreviewModal.classList.add("open");
+    };
+
+    els.closeProofModalBtn.addEventListener("click", () => {
+      els.proofPreviewModal.classList.remove("open");
+    });
+
+    async function loadTopups() {
+      hideAlert(els.adminFeedback);
+      try {
+        const data = await apiFetch("/api/payments/topups");
+        const requests = Array.isArray(data) ? data : (data.requests || []);
+        const proofs = readJsonMap(TOPUP_PROOFS_KEY);
+
+        if (!requests.length) {
+          els.topupsTableWrap.innerHTML = `<p style="margin-top:10px; color:var(--muted);">لا توجد طلبات شحن حالياً.</p>`;
+          return;
+        }
+
+        els.topupsTableWrap.innerHTML = `
+          <h4 style="font-size:15px; font-weight:900; margin-bottom:8px;">طلبات شحن المحفظة الواردة</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>المبلغ</th>
+                <th>رقم التحويل / الملاحظة</th>
+                <th>صورة التحويل</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${requests.map((r) => {
+                const isPending = String(r.status || "").toUpperCase() === "PENDING";
+                const imgSrc = proofs[String(r.id)] || (String(r.proofUrl || "").startsWith("data:image") ? r.proofUrl : "");
+                return `
+                  <tr>
+                    <td>
+                      <strong>${escapeHtml(r.user?.name || "—")}</strong><br />
+                      <span style="font-size:11.5px; color:var(--muted);">${escapeHtml(r.user?.email || r.userId)}</span>
+                    </td>
+                    <td><strong>${Number(r.amountEgp ?? 0).toFixed(2)} جنيه</strong></td>
+                    <td>${escapeHtml(r.note || "—")}</td>
+                    <td>
+                      ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" class="proof-thumb" onclick="previewTopupProof('${escapeHtml(imgSrc)}')" title="اضغط للتكبير" />` : `<span style="font-size:11.5px; color:var(--muted);">لا توجد صورة</span>`}
+                    </td>
+                    <td><strong>${escapeHtml(r.status)}</strong></td>
+                    <td>
+                      ${
+                        isPending
+                          ? `<button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="approveTopup('${r.id}')">اعتماد وإضافة الرصيد</button>`
+                          : `<span style="color:var(--muted); font-size:12px;">تمت المراجعة</span>`
+                      }
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        showAlert(els.adminFeedback, err.message, "err");
+      }
+    }
+
+    window.approveTopup = async function (topupId) {
+      if (!confirm("تأكيد اعتماد طلب الشحن وإضافة المبلغ لرصيد الطالب الفعلي؟")) return;
+      try {
+        const res = await apiFetch(`/api/payments/topups/${topupId}/approve`, { method: "POST" });
+        showAlert(els.adminFeedback, res.message || "تم اعتماد الطلب.", "ok");
+        pushNotification("تم اعتماد طلب شحن وتحديث الرصيد");
+        await loadTopups();
+        await fetchMe();
+      } catch (err) {
+        showAlert(els.adminFeedback, err.message, "err");
+      }
+    };
+
+    els.loadTopupsBtn.addEventListener("click", loadTopups);
+
+    els.logoutBtn.addEventListener("click", () => {
+      setToken("");
+      switchPage("home");
+      renderUserState(null);
+    });
+
+    els.refreshMeBtn.addEventListener("click", fetchMe);
+    els.reloadCoursesBtn.addEventListener("click", loadCourses);
+
+    els.createCourseForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(els.adminFeedback);
+      const title = els.courseTitle.value.trim();
+      const priceNum = Number(els.coursePrice.value);
+      const desc = els.courseDesc.value.trim();
+      const imgFile = els.courseImageFile.files?.[0];
+
+      try {
+        const coverDataUrl = imgFile ? await fileToDataUrl(imgFile) : "";
+        const created = await apiFetch("/api/courses", {
+          method: "POST",
+          body: JSON.stringify({
+            title,
+            price: priceNum,
+            priceEgp: priceNum,
+            description: desc,
+          }),
+        });
+
+        const newId = created?.course?.id || created?.id;
+        if (newId && coverDataUrl) {
+          const covers = readJsonMap(COURSE_COVERS_KEY);
+          covers[String(newId)] = coverDataUrl;
+          writeJsonMap(COURSE_COVERS_KEY, covers);
+        }
+
+        showAlert(els.adminFeedback, "تم إضافة الكورس وصورته وسعره بنجاح!", "ok");
+        els.createCourseForm.reset();
+        await loadCourses();
+      } catch (err) {
+        showAlert(els.adminFeedback, err.message, "err");
+      }
+    });
+
+    els.loadUsersBtn.addEventListener("click", async () => {
+      hideAlert(els.adminFeedback);
+      try {
+        const data = await apiFetch("/api/auth/users");
+        const users = Array.isArray(data) ? data : (data.users || []);
+        if (!users.length) {
+          els.usersTableWrap.innerHTML = `<p style="margin-top:12px; color:var(--muted);">لا يوجد مستخدمون.</p>`;
+          return;
+        }
+        els.usersTableWrap.innerHTML = `
+          <h4 style="font-size:15px; font-weight:900; margin-bottom:8px;">المستخدمون المسجلون</h4>
+          <table>
+            <thead>
+              <tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الدور</th><th>الرصيد</th></tr>
+            </thead>
+            <tbody>
+              ${users.map((u) => `
+                <tr>
+                  <td>${escapeHtml(u.name || "—")}</td>
+                  <td>${escapeHtml(u.email)}</td>
+                  <td><strong>${escapeHtml(u.role)}</strong></td>
+                  <td>${Number(u.walletEgp ?? 0).toFixed(2)} جنيه</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        showAlert(els.adminFeedback, err.message, "err");
+      }
+    });
+
+    els.themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      els.themeToggle.textContent = document.body.classList.contains("dark-mode") ? "نهاري" : "داكن";
+    });
+
+    fetchMe();
+    loadCourses();
+    renderNotifications();
+  </script>
+</body>
+</html>
