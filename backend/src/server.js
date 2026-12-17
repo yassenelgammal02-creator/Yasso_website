@@ -80,6 +80,18 @@ async function startServer() {
 
   app.listen(PORT, HOST, () => {
     console.log(`Server running on http://${HOST}:${PORT}`);
+    const corsOptions = {
+  origin(origin, callback) {
+    // بيسمح بالطلبات اللي مالهاش origin أو origin جاي من file:// أو localhost أو الموقع
+    callback(null, true);
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
   });
 }
 
