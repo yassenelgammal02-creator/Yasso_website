@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const { PrismaClient } = require('@prisma/client');
 
 const app = express();
@@ -7,6 +8,27 @@ const prisma = new PrismaClient();
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = '0.0.0.0';
+
+const allowedOrigins = [
+  'http://127.0.0.1:5500',
+  'http://localhost:5500',
+  'http://127.0.0.1:3000',
+  'http://localhost:3000'
+];
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+  })
+);
 
 app.use(express.json());
 
@@ -26,13 +48,9 @@ function loadRouteSafely(mountPath, modulePath) {
   try {
     const imported = require(modulePath);
     const handler = imported && imported.__esModule ? imported.default : imported;
-
     if (typeof handler === 'function' || (handler && typeof handler.use === 'function')) {
       app.use(mountPath, handler);
       console.log(`Mounted ${mountPath} from ${modulePath}`);
-    } else if (imported && typeof imported.default === 'function') {
-      app.use(mountPath, imported.default);
-      console.log(`Mounted ${mountPath} (default export) from ${modulePath}`);
     } else {
       console.error(`Skipped ${modulePath}: invalid route export type (${typeof handler})`);
     }
@@ -55,7 +73,7 @@ app.use((req, res) => {
 // معالجة أي خطأ عام
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err);
-  res.status(500).json({ message: 'Internal server error' });
+  res.status(500).json({ message: err.message || 'Internal server error' });
 });
 
 async function startServer() {
@@ -66,15 +84,8 @@ async function startServer() {
     console.error('Missing JWT_SECRET environment variable');
   }
 
-  try {
-    await prisma.$connect();
-    console.log('Connected to PostgreSQL (Neon) via Prisma');
-  } catch (err) {
-    console.error('Initial Prisma connection warning:', err.message);
-  }
-
   app.listen(PORT, HOST, () => {
-    console.log(`Server listening on http://${HOST}:${PORT}`);
+    console.log(`Server running on http://${HOST}:${PORT}`);
   });
 }
 
