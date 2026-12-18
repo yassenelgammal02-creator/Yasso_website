@@ -73,4 +73,14 @@ model TopupRequest {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, status])
+model TopupRequest {
+  id        String   @id @default(cuid())
+  userId    String
+  amount    Float
+  method    String
+  reference String
+  proofUrl  String?
+  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
 }
