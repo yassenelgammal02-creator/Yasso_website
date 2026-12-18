@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yasso | منصة الحلّوف</title>
+<<<<<<< HEAD
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
@@ -812,10 +813,139 @@
           </div>
         </section>
       </main>
+=======
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
+    body { margin: 0; background: #f4f6fb; color: #0f172a; padding: 20px; line-height: 1.7; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; padding: 14px 20px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-top: 4px; margin-bottom: 10px; }
+    button { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 800; cursor: pointer; background: #2563eb; color: #fff; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    button.danger { background: #dc2626; color: #fff; }
+    .msg { padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; margin-top: 8px; display: none; }
+    .msg.show { display: block; }
+    .msg.ok { background: #dcfce7; color: #166534; }
+    .msg.err { background: #fee2e2; color: #991b1b; }
+    .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .course { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: right; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <strong>Yasso · منصة الحلّوف</strong>
+        <div id="api-status" style="font-size:12px; color:#64748b;">جاري تحديد السيرفر...</div>
+      </div>
+      <div class="row" id="auth-bar">
+        <span id="user-badge" class="hidden" style="font-weight:800;"></span>
+        <span id="wallet-badge" class="hidden" style="background:#eef2ff; color:#1d4ed8; padding:6px 12px; border-radius:999px; font-weight:800;">0.00 جنيه</span>
+        <button id="refresh-btn" class="secondary hidden" type="button">تحديث البيانات</button>
+        <button id="logout-btn" class="danger hidden" type="button">خروج</button>
+      </div>
+    </div>
+
+    <!-- الدخول / إنشاء حساب -->
+    <div id="guest-box" class="card">
+      <div class="row" style="margin-bottom:12px;">
+        <button id="mode-login" type="button">تسجيل الدخول</button>
+        <button id="mode-register" class="secondary" type="button">حساب جديد</button>
+      </div>
+      <form id="auth-form">
+        <div id="reg-name-wrap" class="hidden">
+          <label>الاسم</label>
+          <input id="auth-name" type="text" placeholder="اسمك" />
+        </div>
+        <label>البريد الإلكتروني</label>
+        <input id="auth-email" type="email" required placeholder="user@example.com" />
+        <label>كلمة المرور</label>
+        <input id="auth-password" type="password" required placeholder="********" />
+        <button id="auth-submit" type="submit">دخول</button>
+      </form>
+      <div id="auth-msg" class="msg"></div>
+    </div>
+
+    <!-- مساحة العمل بعد الدخول -->
+    <div id="app-box" class="hidden">
+      <div class="card">
+        <div class="row">
+          <button type="button" onclick="showTab('tab-courses')">الكورسات</button>
+          <button type="button" class="secondary" onclick="showTab('tab-wallet')">المحفظة والشحن</button>
+          <button id="admin-tab-btn" type="button" class="secondary hidden" onclick="showTab('tab-admin')">لوحة الإدارة</button>
+        </div>
+      </div>
+
+      <!-- الكورسات -->
+      <div id="tab-courses" class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <h3 style="margin:0;">الكورسات</h3>
+          <button id="load-courses-btn" class="secondary" type="button">تحديث الكورسات</button>
+        </div>
+        <div id="courses-list" class="courses"></div>
+        <div id="courses-msg" class="msg"></div>
+      </div>
+
+      <!-- المحفظة والشحن -->
+      <div id="tab-wallet" class="card hidden">
+        <h3>شحن المحفظة</h3>
+        <div class="grid-2">
+          <form id="topup-form">
+            <label>المبلغ</label>
+            <input id="topup-amount" type="number" min="1" step="any" required placeholder="100" />
+            <label>الطريقة</label>
+            <select id="topup-method">
+              <option value="VODAFONE_CASH">فودافون كاش</option>
+              <option value="INSTAPAY">إنستاباي</option>
+              <option value="BANK">تحويل بنكي</option>
+            </select>
+            <label>رقم المرجع / المحفظة</label>
+            <input id="topup-ref" type="text" required placeholder="رقم العملية أو المرجع" />
+            <button type="submit">إرسال طلب الشحن</button>
+            <div id="topup-msg" class="msg"></div>
+          </form>
+          <div>
+            <strong>طلباتي السابقة</strong>
+            <div id="my-topups">جاري التحميل...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- لوحة الإدارة -->
+      <div id="tab-admin" class="card hidden">
+        <h3>لوحة الإدارة</h3>
+        <div class="grid-2">
+          <form id="create-course-form">
+            <strong>إضافة كورس</strong>
+            <label>العنوان</label>
+            <input id="c-title" type="text" required />
+            <label>الوصف</label>
+            <textarea id="c-desc" rows="2" required></textarea>
+            <label>السعر (0 للمجاني)</label>
+            <input id="c-price" type="number" min="0" step="any" value="0" required />
+            <button type="submit">حفظ الكورس</button>
+          </form>
+          <div>
+            <strong>حالة الإدارة</strong>
+            <div id="admin-msg" class="msg"></div>
+            <button id="reload-admin-btn" class="secondary" type="button" style="margin-top:8px;">تحديث الطلبات</button>
+          </div>
+        </div>
+        <div id="admin-topups" style="margin-top:14px;"></div>
+      </div>
+>>>>>>> 6c22306e7ee5269c5ca6cea365f1e4b715d1fb12
     </div>
   </div>
 
   <script>
+<<<<<<< HEAD
     const API = "https://yasso-website.fly.dev";
     document.getElementById("public-server-label").textContent = API;
 
@@ -835,10 +965,32 @@
 
     function setMsg(el, text, ok = false) {
       if (!el) return;
+=======
+    const isHostedSite =
+      window.location.hostname === "yasso-website.fly.dev" ||
+      (window.location.protocol.startsWith("http") &&
+        window.location.hostname !== "127.0.0.1" &&
+        window.location.hostname !== "localhost");
+
+    const API = isHostedSite ? window.location.origin : "https://yasso-website.fly.dev";
+    document.getElementById("api-status").textContent = "السيرفر: " + API;
+
+    let mode = "login";
+    let me = null;
+    let courses = [];
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const getToken = () => localStorage.getItem("yasso_token") || "";
+    const setToken = (t) => t ? localStorage.setItem("yasso_token", t) : localStorage.removeItem("yasso_token");
+
+    function setMsg(el, text, ok = false) {
+>>>>>>> 6c22306e7ee5269c5ca6cea365f1e4b715d1fb12
       el.textContent = text;
       el.className = "msg show " + (ok ? "ok" : "err");
     }
+    function clearMsg(el) { el.className = "msg"; el.textContent = ""; }
 
+<<<<<<< HEAD
     function clearMsg(el) {
       if (!el) return;
       el.className = "msg";
@@ -1013,11 +1165,146 @@
               </div>
             </div>
           `;
+=======
+    async function req(path, opts = {}) {
+      const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+      const token = getToken();
+      if (token) headers["Authorization"] = "Bearer " + token;
+
+      let res;
+      try {
+        res = await fetch(API + path, Object.assign({ credentials: "include" }, opts, { headers }));
+      } catch (networkErr) {
+        throw new Error("تعذر الاتصال بالسيرفر (" + API + ").");
+      }
+
+      const raw = await res.text();
+      let data = {};
+      try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw }; }
+
+      if (!res.ok) {
+        throw new Error(data.message || data.error || ("فشل الطلب برقم " + res.status));
+      }
+      return data;
+    }
+
+    function showTab(id) {
+      ["tab-courses", "tab-wallet", "tab-admin"].forEach(t => {
+        document.getElementById(t).classList.toggle("hidden", t !== id);
+      });
+      if (id === "tab-courses") loadCourses();
+      if (id === "tab-wallet") loadMyTopups();
+      if (id === "tab-admin" && me?.role === "ADMIN") loadAdminTopups();
+    }
+    window.showTab = showTab;
+
+    function renderSession(user) {
+      me = user || null;
+      const loggedIn = Boolean(me);
+      document.getElementById("guest-box").classList.toggle("hidden", loggedIn);
+      document.getElementById("app-box").classList.toggle("hidden", !loggedIn);
+      document.getElementById("user-badge").classList.toggle("hidden", !loggedIn);
+      document.getElementById("wallet-badge").classList.toggle("hidden", !loggedIn);
+      document.getElementById("refresh-btn").classList.toggle("hidden", !loggedIn);
+      document.getElementById("logout-btn").classList.toggle("hidden", !loggedIn);
+
+      if (!loggedIn) {
+        document.getElementById("admin-tab-btn").classList.add("hidden");
+        return;
+      }
+
+      const bal = Number(me.walletBalance ?? me.balance ?? 0).toFixed(2);
+      document.getElementById("user-badge").textContent = (me.name || me.email) + " (" + (me.role || "USER") + ")";
+      document.getElementById("wallet-badge").textContent = bal + " جنيه";
+      document.getElementById("admin-tab-btn").classList.toggle("hidden", me.role !== "ADMIN");
+    }
+
+    document.getElementById("mode-login").onclick = () => {
+      mode = "login";
+      document.getElementById("mode-login").className = "";
+      document.getElementById("mode-register").className = "secondary";
+      document.getElementById("reg-name-wrap").classList.add("hidden");
+      document.getElementById("auth-submit").textContent = "دخول";
+      clearMsg(document.getElementById("auth-msg"));
+    };
+
+    document.getElementById("mode-register").onclick = () => {
+      mode = "register";
+      document.getElementById("mode-register").className = "";
+      document.getElementById("mode-login").className = "secondary";
+      document.getElementById("reg-name-wrap").classList.remove("hidden");
+      document.getElementById("auth-submit").textContent = "إنشاء حساب";
+      clearMsg(document.getElementById("auth-msg"));
+    };
+
+    document.getElementById("auth-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("auth-msg");
+      clearMsg(msgEl);
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const name = document.getElementById("auth-name").value.trim();
+      try {
+        const path = mode === "login" ? "/api/auth/login" : "/api/auth/register";
+        const body = mode === "login" ? { email, password } : { name, email, password };
+        const data = await req(path, { method: "POST", body: JSON.stringify(body) });
+        if (data.token) setToken(data.token);
+        const user = data.user || (await req("/api/auth/me").then(r => r.user || r));
+        renderSession(user);
+        setMsg(msgEl, "تم الدخول بنجاح", true);
+        await loadCourses();
+      } catch (err) {
+        setMsg(msgEl, err.message, false);
+      }
+    };
+
+    document.getElementById("logout-btn").onclick = async () => {
+      try { await req("/api/auth/logout", { method: "POST" }); } catch {}
+      setToken("");
+      renderSession(null);
+    };
+
+    document.getElementById("refresh-btn").onclick = async () => {
+      try {
+        const r = await req("/api/auth/me");
+        renderSession(r.user || r);
+        await loadCourses();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    async function loadCourses() {
+      const msgEl = document.getElementById("courses-msg");
+      clearMsg(msgEl);
+      try {
+        const data = await req("/api/courses");
+        courses = Array.isArray(data) ? data : (data.courses || []);
+        const wrap = document.getElementById("courses-list");
+        if (!courses.length) {
+          wrap.innerHTML = "<div>لا توجد كورسات حالياً.</div>";
+          return;
+        }
+        wrap.innerHTML = courses.map(c => {
+          const id = esc(c.id ?? c._id ?? "");
+          const price = Number(c.price || 0);
+          return `<div class="course">
+            <div>
+              <strong>${esc(c.title || "بدون عنوان")}</strong>
+              <p style="margin:6px 0 0; font-size:13px; color:#475569;">${esc(c.description || "")}</p>
+            </div>
+            <div class="row" style="justify-content:space-between;">
+              <strong>${price === 0 ? "مجاني" : price.toFixed(2) + " جنيه"}</strong>
+              <button type="button" onclick="enroll('${id}')">${c.enrolled ? "مشترك" : "اشترك"}</button>
+            </div>
+          </div>`;
+>>>>>>> 6c22306e7ee5269c5ca6cea365f1e4b715d1fb12
         }).join("");
       } catch (err) {
         setMsg(msgEl, err.message, false);
       }
     }
+<<<<<<< HEAD
     window.loadPublicCourses = loadPublicCourses;
 
     document.getElementById("auth-form").onsubmit = async (e) => {
@@ -1305,11 +1592,46 @@
         setMsg(msgEl, "تمت إضافة الكورس بنجاح.", true);
         e.target.reset();
         await loadPrivateCourses();
+=======
+    document.getElementById("load-courses-btn").onclick = loadCourses;
+
+    window.enroll = async function(courseId) {
+      const msgEl = document.getElementById("courses-msg");
+      clearMsg(msgEl);
+      try {
+        await req("/api/courses/" + encodeURIComponent(courseId) + "/enroll", { method: "POST" });
+        setMsg(msgEl, "تم الاشتراك في الكورس بنجاح", true);
+        const r = await req("/api/auth/me");
+        renderSession(r.user || r);
+        await loadCourses();
       } catch (err) {
         setMsg(msgEl, err.message, false);
       }
     };
 
+    document.getElementById("topup-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("topup-msg");
+      clearMsg(msgEl);
+      try {
+        await req("/api/wallet/topup", {
+          method: "POST",
+          body: JSON.stringify({
+            amount: Number(document.getElementById("topup-amount").value),
+            method: document.getElementById("topup-method").value,
+            reference: document.getElementById("topup-ref").value.trim()
+          })
+        });
+        setMsg(msgEl, "تم إرسال طلب الشحن بنجاح", true);
+        e.target.reset();
+        await loadMyTopups();
+>>>>>>> 6c22306e7ee5269c5ca6cea365f1e4b715d1fb12
+      } catch (err) {
+        setMsg(msgEl, err.message, false);
+      }
+    };
+
+<<<<<<< HEAD
     document.getElementById("admin-edit-course-form").onsubmit = async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById("admin-msg");
@@ -1380,10 +1702,65 @@
               }).join("")}</tbody>
             </table>`
           : '<p style="font-size:13px; color:var(--text-muted); margin:0; padding:12px;">لا توجد طلبات شحن.</p>';
+=======
+    async function loadMyTopups() {
+      const wrap = document.getElementById("my-topups");
+      try {
+        const data = await req("/api/wallet/topups");
+        const list = Array.isArray(data) ? data : (data.topups || []);
+        wrap.innerHTML = list.length
+          ? `<table><thead><tr><th>المبلغ</th><th>الطريقة</th><th>الحالة</th></tr></thead><tbody>${list.map(t => `<tr><td>${esc(t.amount)}</td><td>${esc(t.method || "")}</td><td>${esc(t.status || "")}</td></tr>`).join("")}</tbody></table>`
+          : "لا توجد طلبات شحن.";
+      } catch (err) {
+        wrap.textContent = err.message;
+      }
+    }
+
+    document.getElementById("create-course-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("admin-msg");
+      clearMsg(msgEl);
+      try {
+        await req("/api/courses", {
+          method: "POST",
+          body: JSON.stringify({
+            title: document.getElementById("c-title").value.trim(),
+            description: document.getElementById("c-desc").value.trim(),
+            price: Number(document.getElementById("c-price").value)
+          })
+        });
+        setMsg(msgEl, "تم إنشاء الكورس", true);
+        e.target.reset();
+        await loadCourses();
+      } catch (err) {
+        setMsg(msgEl, err.message, false);
+      }
+    };
+
+    async function loadAdminTopups() {
+      const wrap = document.getElementById("admin-topups");
+      const msgEl = document.getElementById("admin-msg");
+      try {
+        const data = await req("/api/payments");
+        const list = Array.isArray(data) ? data : (data.topups || data.payments || []);
+        wrap.innerHTML = list.length
+          ? `<table><thead><tr><th>المبلغ</th><th>المرجع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${list.map(t => {
+              const id = esc(t.id ?? t._id ?? "");
+              const pending = String(t.status || "").toUpperCase() === "PENDING";
+              return `<tr>
+                <td>${esc(t.amount)}</td>
+                <td>${esc(t.reference || "")}</td>
+                <td>${esc(t.status || "")}</td>
+                <td>${pending ? `<button type="button" onclick="decideTopup('${id}','approve')">اعتماد</button> <button type="button" class="danger" onclick="decideTopup('${id}','reject')">رفض</button>` : "-"}</td>
+              </tr>`;
+            }).join("")}</tbody></table>`
+          : "لا توجد طلبات شحن.";
+>>>>>>> 6c22306e7ee5269c5ca6cea365f1e4b715d1fb12
       } catch (err) {
         setMsg(msgEl, err.message, false);
       }
     }
+<<<<<<< HEAD
     window.loadAdminPayments = loadAdminPayments;
 
     function renderAdminUsersTable() {
@@ -1529,6 +1906,31 @@
       } catch {
         setToken("");
         toggleViews(null);
+=======
+    document.getElementById("reload-admin-btn").onclick = loadAdminTopups;
+
+    window.decideTopup = async function(id, action) {
+      const msgEl = document.getElementById("admin-msg");
+      clearMsg(msgEl);
+      try {
+        await req(`/api/payments/${encodeURIComponent(id)}/${action}`, { method: "POST" });
+        setMsg(msgEl, action === "approve" ? "تم الاعتماد" : "تم الرفض", true);
+        await loadAdminTopups();
+        const r = await req("/api/auth/me");
+        renderSession(r.user || r);
+      } catch (err) {
+        setMsg(msgEl, err.message, false);
+      }
+    };
+
+    (async () => {
+      try {
+        const r = await req("/api/auth/me");
+        renderSession(r.user || r);
+        await loadCourses();
+      } catch {
+        renderSession(null);
+>>>>>>> 6c22306e7ee5269c5ca6cea365f1e4b715d1fb12
       }
     })();
   </script>

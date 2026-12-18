@@ -1,90 +1,101 @@
-require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
-
-const { requireAuth } = require("./middleware/auth.middleware");
-const authRoutes = require("./routes/auth.routes");
-const courseRoutes = require("./routes/course.routes");
-const paymentRoutes = require("./routes/payment.routes");
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const { PrismaClient } = require('@prisma/client');
 
 const app = express();
-const PORT = Number(process.env.PORT) || 4000;
+const prisma = new PrismaClient();
 
-// 1. إعدادات CORS وقراءة البيانات
-const allowedOrigins = process.env.CLIENT_ORIGIN
-  ? process.env.CLIENT_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean)
-  : true;
+const PORT = Number(process.env.PORT) || 8080;
+const HOST = '0.0.0.0';
 
-app.use(
-  cors({
-    origin: allowedOrigins,
-    credentials: true,
-  })
-);
+const extraOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 
-app.use(express.json({ limit: "15mb" }));
-app.use(express.urlencoded({ extended: true, limit: "15mb" }));
-app.use(cookieParser());
+const allowedOrigins = [
+  'https://yasso-website.fly.dev',
+  'http://127.0.0.1:5500',
+  'http://localhost:5500',
+  'http://127.0.0.1:3000',
+  'http://localhost:3000',
+  ...extraOrigins
+];
 
-// تسجيل الطلبات في التيرمينال لمتابعة أي مسار أو خطأ
-app.use((req, res, next) => {
-  const start = Date.now();
-  res.on("finish", () => {
-    const ms = Date.now() - start;
-    console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${ms}ms)`);
-  });
-  next();
+function isOriginAllowed(origin) {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
+  if (/^https?:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return true;
+  if (/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin)) return true;
+  return false;
+}
+
+const corsOptions = {
+  origin(origin, callback) {
+    callback(null, isOriginAllowed(origin));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+
+app.use(express.json());
+
+app.get('/health', async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.status(200).json({ status: 'ok', database: 'connected' });
+  } catch (err) {
+    console.error('Healthcheck DB error:', err.message);
+    res.status(500).json({ status: 'error', database: 'disconnected' });
+  }
 });
 
-// 2. مسارات الفحص الأساسية
-app.get("/", (req, res) => {
-  return res.status(200).json({
-    ok: true,
-    platform: "Elhalouf Station",
-    slogan: "طول مانت معانا هتقفل متفوق ويانا",
-    message: "الخادم الخلفي يعمل بنجاح",
-  });
-});
+function loadRouteSafely(mountPath, modulePath) {
+  try {
+    const imported = require(modulePath);
+    const handler = imported && imported.__esModule ? imported.default : imported;
+    if (typeof handler === 'function' || (handler && typeof handler.use === 'function')) {
+      app.use(mountPath, handler);
+      console.log(`Mounted ${mountPath} from ${modulePath}`);
+    } else {
+      console.error(`Skipped ${modulePath}: invalid route export type (${typeof handler})`);
+    }
+  } catch (err) {
+    console.error(`Failed loading ${modulePath}:`, err.message);
+  }
+}
 
-app.get("/api/health", (req, res) => {
-  return res.status(200).json({
-    ok: true,
-    service: "elhalouf-station-backend",
-  });
-});
+loadRouteSafely('/api/auth', './routes/auth.routes');
+loadRouteSafely('/api/courses', './routes/course.routes');
+loadRouteSafely('/api/payments', './routes/payment.routes');
+loadRouteSafely('/api/wallet', './routes/wallet.routes');
 
-// 3. ربط مسارات المصادقة والكورسات والمدفوعات
-app.use("/api/auth", authRoutes);
-app.use("/auth", authRoutes);
-
-app.use("/api/courses", courseRoutes);
-app.use("/courses", courseRoutes);
-
-app.use("/api/payments", paymentRoutes);
-app.use("/api/topups", paymentRoutes);
-app.use("/payments", paymentRoutes);
-
-// 4. معالجة المسارات غير الموجودة (404)
 app.use((req, res) => {
-  return res.status(404).json({
-    ok: false,
-    message: `المسار ${req.method} ${req.originalUrl} غير موجود على السيرفر`,
-  });
+  res.status(404).json({ message: 'Route not found' });
 });
 
-// 5. معالجة الأخطاء العامة
 app.use((err, req, res, next) => {
-  console.error("Server Error:", err);
-  const status = err.status || err.statusCode || 500;
-  return res.status(status).json({
-    ok: false,
-    message: err.message || "حدث خطأ غير متوقع في السيرفر",
-  });
+  console.error('Unhandled error:', err);
+  res.status(500).json({ message: err.message || 'Internal server error' });
 });
 
-app.listen(PORT, () => {
-  console.log("==========================================");
-  console.log(`Elhalouf Station Server running on port ${PORT}`);
-  console.log("==========================================");
-});
+async function startServer() {
+  if (!process.env.DATABASE_URL) {
+    console.error('Missing DATABASE_URL environment variable');
+  }
+  if (!process.env.JWT_SECRET) {
+    console.error('Missing JWT_SECRET environment variable');
+  }
+
+  app.listen(PORT, HOST, () => {
+    console.log(`Server running on http://${HOST}:${PORT}`);
+  });
+}
+
+startServer();
