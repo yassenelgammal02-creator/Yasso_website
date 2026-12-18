@@ -9,7 +9,6 @@ datasource db {
 
 enum Role {
   STUDENT
-  INSTRUCTOR
   ADMIN
 }
 
@@ -20,67 +19,52 @@ enum TopupStatus {
 }
 
 model User {
-  id           String         @id @default(cuid())
-  name         String
-  email        String         @unique
-  passwordHash String
-  role         Role           @default(STUDENT)
-  walletEgp    Int            @default(0)
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  topups       TopupRequest[]
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(STUDENT)
+  walletBalance Float          @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  enrollments   Enrollment[]
+  topupRequests TopupRequest[]
 }
 
 model Course {
-  id          String   @id @default(cuid())
+  id          String       @id @default(cuid())
   title       String
   description String
-  priceEgp    Int      @default(0)
-  grade       String?
-  isPublished Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  lessons     Lesson[]
+  price       Float        @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  enrollments Enrollment[]
 }
 
-model Lesson {
-  id        String   @id @default(cuid())
-  courseId  String
-  title     String
-  videoUrl  String?
-  notes     String?
-  order     Int      @default(1)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Enrollment {
+  id         String   @id @default(cuid())
+  userId     String
+  courseId   String
+  enrolledAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
-  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
-
-  @@index([courseId, order])
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@index([courseId])
 }
 
 model TopupRequest {
-  id          String      @id @default(cuid())
-  userId      String
-  amountEgp   Int
-  proofUrl    String
-  note        String?
-  status      TopupStatus @default(PENDING)
-  rejectReason String?
-  reviewedAt  DateTime?
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId, status])
-model TopupRequest {
-  id        String   @id @default(cuid())
+  id        String      @id @default(cuid())
   userId    String
   amount    Float
   method    String
   reference String
   proofUrl  String?
-  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
-  createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
+  status    TopupStatus @default(PENDING)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
 }
